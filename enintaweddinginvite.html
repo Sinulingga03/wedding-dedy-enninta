@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8F5F0" id="metaThemeColor" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>The Wedding of DEDY &amp; ENNINTA — Prewedding </title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: [
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"SF Pro Display"',
+              '"Plus Jakarta Sans"',
+              'Inter',
+              'sans-serif'
+            ],
+            serif: ['"Playfair Display"', 'Georgia', 'serif']
+          },
+          colors: {
+            wedding: {
+              ivory: '#F8F5F0',
+              cream: '#EFEAE0',
+              champagne: '#C8A86B',
+              champagneLight: '#E5C687',
+              terracotta: '#B87D62',
+              terracottaSoft: '#D7A38A',
+              obsidian: '#18181A',
+              ink: '#221F1C',
+              muted: '#6E655E',
+              darkBg: '#0C0B0A',
+              darkCard: '#171513',
+              darkElevated: '#211E1B',
+              goldText: '#141210'
+            },
+            apple: {
+              lightBg: '#F8F5F0',
+              lightCard: '#FFFFFF',
+              lightText: '#1D1B18',
+              lightSub: '#5A524A',
+              lightMuted: '#726860',
+              darkBg: '#0C0B0A',
+              darkCard: '#171513',
+              darkElevated: '#211E1B',
+              darkText: '#F6F2EA',
+              darkSub: '#ACA49A',
+              blue: '#9D7A3F',
+              blueHover: '#8A6A34',
+              champagne: '#D4AF37',
+              champagneLight: '#E6C875',
+              goldText: '#141210'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — DISESUAIKAN DENGAN PALET VIDEO PREWEDDING
+       Ivory Pearl · Antique Champagne Clock · Terracotta Silk · Obsidian
+    ====================================================================== */
+    :root {
+      --bg-page: #F8F5F0;
+      --bg-card: rgba(255, 253, 249, 0.84);
+      --bg-island: rgba(24, 21, 18, 0.9);
+      --border-hairline: rgba(120, 94, 58, 0.12);
+      --border-strong: rgba(120, 94, 58, 0.24);
+      --shadow-card: 0 18px 44px rgba(42, 31, 18, 0.06), 0 2px 10px rgba(42, 31, 18, 0.025);
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
+      --accent: #9D7A3F;
+      --accent-gold: #C8A86B;
+      --terracotta: #B87D62;
+    }
+
+    html.dark {
+      --bg-page: #0C0B0A;
+      --bg-card: rgba(23, 21, 19, 0.88);
+      --bg-island: rgba(28, 25, 22, 0.93);
+      --border-hairline: rgba(229, 198, 135, 0.14);
+      --border-strong: rgba(229, 198, 135, 0.28);
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.62), 0 1px 0 rgba(230, 200, 117, 0.06) inset;
+      --accent: #E6C875;
+      --accent-gold: #D4AF37;
+      --terracotta: #D7A38A;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.45s var(--ease-apple), color 0.3s ease;
+      overflow-x: clip;
+      min-height: 100svh;
+    }
+
+    body.cover-locked,
+    body.modal-locked {
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    button, a, input, select, textarea, label {
+      touch-action: manipulation;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Ambient Warm Silk & Prismatic Flare Background */
+    .ambient-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background:
+        radial-gradient(ellipse at 10% 8%, rgba(200, 168, 107, 0.14) 0%, transparent 45%),
+        radial-gradient(ellipse at 92% 24%, rgba(184, 125, 98, 0.14) 0%, transparent 46%),
+        radial-gradient(ellipse at 48% 92%, rgba(215, 163, 138, 0.11) 0%, transparent 52%);
+      transition: opacity 0.45s ease;
+    }
+
+    html.dark .ambient-mesh {
+      background:
+        radial-gradient(ellipse at 16% 10%, rgba(212, 175, 55, 0.12) 0%, transparent 44%),
+        radial-gradient(ellipse at 86% 30%, rgba(184, 125, 98, 0.10) 0%, transparent 46%),
+        radial-gradient(ellipse at 50% 90%, rgba(230, 200, 117, 0.05) 0%, transparent 52%);
+    }
+
+    /* Delicate Prismatic Optical Light Leak (terinspirasi flare lensa footage asli) */
+    .prism-flare {
+      position: absolute;
+      inset: -10%;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.45;
+      background:
+        radial-gradient(circle at 8% 35%, rgba(255, 224, 178, 0.52) 0%, rgba(226, 152, 118, 0.22) 18%, transparent 42%),
+        linear-gradient(125deg, rgba(255, 195, 148, 0.22) 0%, rgba(255, 240, 200, 0.08) 16%, rgba(190, 224, 255, 0.07) 26%, transparent 46%);
+      animation: prismDrift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes prismDrift {
+      0% { transform: translate3d(-1.5%, 0%, 0) scale(1); opacity: 0.36; }
+      100% { transform: translate3d(2%, -1.5%, 0) scale(1.06); opacity: 0.54; }
+    }
+
+    /* Soft Antique Roman Clock Dial Rotation */
+    @keyframes clockSlowSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .clock-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(560px, 115%);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0.13;
+      animation: clockSlowSpin 180s linear infinite;
+    }
+    html.dark .clock-watermark {
+      opacity: 0.16;
+    }
+
+    /* Subtle Film Grain Overlay */
+    .film-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image: radial-gradient(rgba(255, 248, 232, 0.65) 0.55px, transparent 0.55px);
+      background-size: 3px 3px;
+    }
+
+    /* Video Color Grading Presets */
+    .grade-ivory { filter: contrast(0.96) saturate(0.94) brightness(1.05) sepia(0.08); }
+    .grade-golden { filter: contrast(1.03) saturate(1.06) brightness(1.02) sepia(0.18) hue-rotate(-4deg); }
+    .grade-terracotta { filter: contrast(1.04) saturate(1.12) brightness(0.99) sepia(0.22) hue-rotate(-8deg); }
+    .grade-bw { filter: grayscale(1) contrast(1.08) brightness(1.03); }
+    .grade-original { filter: none; }
+
+    /* Optical Stabilization Feel (Crop Edge + Gentle Slow Drift) */
+    @keyframes stabilizedDrift {
+      0% { transform: scale(1.08) translate3d(-0.8%, -0.4%, 0); }
+      50% { transform: scale(1.11) translate3d(0.6%, 0.4%, 0); }
+      100% { transform: scale(1.08) translate3d(-0.3%, 0.5%, 0); }
+    }
+    .video-stabilized {
+      transform: scale(1.08);
+      transform-origin: center center;
+      animation: stabilizedDrift 16s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+    .video-unscaled {
+      transform: scale(1);
+      animation: none;
+    }
+
+    /* Video Dual-Buffer Transitions */
+    .reel-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.15s var(--ease-cinema), transform 1.15s var(--ease-cinema), filter 0.6s ease, clip-path 1.15s var(--ease-cinema);
+    }
+    .reel-layer.is-active {
+      opacity: 1;
+      z-index: 2;
+    }
+    .reel-layer.trans-slide-enter {
+      transform: scale(1.12) translateX(2.5%);
+      opacity: 0;
+    }
+    .reel-layer.trans-curtain-hidden {
+      clip-path: inset(0 50% 0 50%);
+      opacity: 1;
+    }
+    .reel-layer.trans-curtain-open {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+
+    /* Warm Bloom Flash saat Transisi */
+    #reelBloomFlash,
+    .bloom-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 245, 224, 0.92) 0%, rgba(226, 178, 128, 0.65) 55%, rgba(255, 250, 240, 0.4) 100%);
+      transition: opacity 0.65s var(--ease-cinema);
+    }
+    .bloom-flash.is-flashing {
+      opacity: 0.85;
+    }
+
+    /* Video Scrims */
+    .video-scrim-cover {
+      background: linear-gradient(
+        180deg,
+        rgba(20, 14, 11, 0.34) 0%,
+        rgba(22, 16, 12, 0.46) 50%,
+        rgba(14, 11, 9, 0.82) 100%
+      );
+    }
+
+    .video-scrim-hero {
+      background: linear-gradient(
+        180deg,
+        rgba(248, 245, 240, 0.34) 0%,
+        rgba(248, 245, 240, 0.43) 52%,
+        rgba(248, 245, 240, 0.62) 100%
+      );
+      transition: background 0.4s ease;
+    }
+
+    html.dark .video-scrim-hero {
+      background: linear-gradient(
+        180deg,
+        rgba(18, 15, 13, 0.28) 0%,
+        rgba(16, 13, 11, 0.44) 55%,
+        rgba(12, 11, 10, 0.62) 100%
+      );
+    }
+
+    /* Hero lebih ringkas agar footage tetap dominan. */
+    #beranda { padding: .75rem !important; }
+    #beranda > .relative.z-10 > h2 { font-size: clamp(1.9rem, 7vw, 3rem); margin-bottom: .35rem; }
+    #beranda > .relative.z-10 > .max-w-md { max-width: 16rem; margin-bottom: .55rem; }
+    #beranda > .relative.z-10 > .max-w-md > .grid { gap: .3rem; }
+    #beranda .countdown-cell {
+      padding: .28rem .12rem;
+      border-radius: .65rem;
+      background-color: rgb(255 255 255 / 25%);
+      border-color: rgb(255 255 255 / 25%);
+      backdrop-filter: blur(2px) saturate(108%);
+      -webkit-backdrop-filter: blur(2px) saturate(108%);
+    }
+    html.dark #beranda .countdown-cell { background-color: rgb(0 0 0 / 22%); }
+    #beranda .countdown-cell > span:first-child { font-size: clamp(1rem, 3.5vw, 1.3rem); line-height: 1.1; }
+    #beranda .countdown-cell > span:last-child { font-size: 8px; }
+    #countdownStatus { margin-top: .3rem; font-size: 9px; padding: .12rem .4rem; background-color: rgb(255 255 255 / 35%); }
+    #beranda .hero-kicker { font-size: 9px; padding: .22rem .5rem; margin-bottom: .3rem; letter-spacing: .1em; }
+    #beranda .hero-guest { font-size: 9px; padding: .15rem .45rem; margin-bottom: .3rem; }
+    #beranda .hero-actions { gap: .35rem; }
+    #beranda .hero-actions a, #beranda .hero-actions button { min-height: 44px; padding: .38rem .7rem; font-size: 11px; }
+    #beranda .hero-actions svg { width: .85rem; height: .85rem; }
+    #beranda > .relative.z-20 { margin-bottom: .6rem; }
+    #beranda > .relative.z-20 > div:first-child { font-size: 9px; padding: .2rem .5rem; }
+    #scenePopoverToggle { min-height: 44px; padding: .35rem .65rem; font-size: 11px; }
+    @media (min-width: 640px) {
+      #beranda { padding: 1rem !important; }
+      #beranda > .relative.z-10 > h2 { font-size: clamp(2.8rem, 5vw, 3.6rem); }
+      #beranda > .relative.z-10 > .max-w-md { max-width: 18rem; }
+    }
+
+    /* Galeri lokal responsif: satu foto utama, sisanya tersusun seimbang. */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: minmax(8rem, 34vw);
+      gap: .75rem;
+    }
+    .gallery-item {
+      display: block;
+      min-width: 0;
+      aspect-ratio: 4 / 3;
+      border-radius: 1.1rem;
+      isolation: isolate;
+    }
+    .gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .gallery-item.gallery-feature { grid-column: span 2; aspect-ratio: 2 / 1; }
+    @media (min-width: 640px) {
+      .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(9.5rem, 16vw, 14rem); gap: 1rem; }
+      .gallery-item { aspect-ratio: auto; border-radius: 1.35rem; }
+      .gallery-item.gallery-feature { grid-column: span 2; aspect-ratio: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-item img { transition: none !important; }
+    }
+
+    /* Glass & Typography */
+    .apple-glass {
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+    }
+
+    .apple-title {
+      letter-spacing: -0.032em;
+      line-height: 1.06;
+    }
+
+    .apple-heading {
+      letter-spacing: -0.022em;
+      line-height: 1.16;
+    }
+
+    .apple-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border-hairline);
+      border-radius: 28px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.35s var(--ease-apple), box-shadow 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    @media (hover: hover) {
+      .bento-card-hover:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    /* Reel editor disembunyikan dari undangan; video latar cover/hero tetap aktif. */
+    #film { display: none !important; }
+
+    /* Cover glass tanpa blur; glass global pada bagian lain tetap dipertahankan. */
+    #coverOverlay .apple-glass {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    /* Cover Silk Curtain Reveal Panels (terinspirasi pembuka MVI_4730) */
+    .curtain-panel {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 52%;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      background: linear-gradient(90deg, #9F6950 0%, #C89378 35%, #DFB39A 65%, #BA8165 100%);
+      box-shadow: 0 0 60px rgba(24, 14, 9, 0.45);
+    }
+    .curtain-panel.left {
+      left: 0;
+      transform: translateX(-104%);
+      border-right: 1px solid rgba(255, 232, 204, 0.4);
+    }
+    .curtain-panel.right {
+      right: 0;
+      transform: translateX(104%);
+      background: linear-gradient(270deg, #9F6950 0%, #C89378 35%, #DFB39A 65%, #BA8165 100%);
+      border-left: 1px solid rgba(255, 232, 204, 0.4);
+    }
+    .curtain-panel.is-closed {
+      opacity: 1;
+      transform: translateX(0%);
+    }
+    .curtain-panel.is-parting-left {
+      opacity: 0;
+      transform: translateX(-104%);
+    }
+    .curtain-panel.is-parting-right {
+      opacity: 0;
+      transform: translateX(104%);
+    }
+
+    /* Progressive Scroll Reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .js-reveal-ready .reveal-section {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease-apple), transform 0.65s var(--ease-apple);
+    }
+    .js-reveal-ready .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js-reveal-ready .reveal-section { opacity: 1; transform: none; transition: none; }
+      .animate-pulse, .prism-flare, .clock-watermark, .video-stabilized { animation: none !important; }
+    }
+
+    /* Dynamic Island & Bottom Tab Bar */
+    .dynamic-island {
+      background: var(--bg-island);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(230, 200, 117, 0.22);
+      box-shadow: 0 14px 36px rgba(18, 12, 8, 0.28);
+    }
+
+    .mobile-tab-bar {
+      background: rgba(255, 252, 246, 0.9);
+      backdrop-filter: blur(26px) saturate(145%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(157, 122, 63, 0.16);
+      box-shadow: 0 12px 34px rgba(34, 24, 14, 0.12);
+    }
+
+    html.dark .mobile-tab-bar {
+      background: rgba(24, 21, 19, 0.92);
+      border-color: rgba(230, 200, 117, 0.18);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.58);
+    }
+
+    /* Equalizer Bars */
+    @keyframes eqBar {
+      0%, 100% { transform: scaleY(0.32); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-playing .eq-bar-1 { animation: eqBar 0.9s ease-in-out infinite; }
+    .eq-playing .eq-bar-2 { animation: eqBar 0.7s ease-in-out infinite 0.15s; }
+    .eq-playing .eq-bar-3 { animation: eqBar 1.05s ease-in-out infinite 0.3s; }
+
+    /* Cover Overlay Transition */
+    #coverOverlay {
+      min-height: 100svh;
+      min-height: 100dvh;
+      transition: opacity 0.85s var(--ease-apple), transform 0.85s var(--ease-apple);
+    }
+    #coverOverlay.cover-hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    @keyframes storyFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .story-animate {
+      animation: storyFadeIn 0.38s var(--ease-apple) forwards;
+    }
+
+    /* Smooth Collapse RSVP Extras */
+    .collapsible {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 0.35s var(--ease-apple), opacity 0.28s ease;
+    }
+    .collapsible > .collapsible-inner { overflow: hidden; }
+    .collapsible.is-collapsed { grid-template-rows: 0fr; opacity: 0; pointer-events: none; }
+
+    /* Popover Panel */
+    .popover-panel {
+      transform-origin: top right;
+      transition: opacity 0.2s var(--ease-apple), transform 0.2s var(--ease-apple);
+    }
+    .popover-panel.is-closed {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+      pointer-events: none;
+    }
+
+    /* Apple Wallet Metallic Card — Nuansa Obsidian & Champagne Gold */
+    .apple-wallet-card {
+      background: linear-gradient(135deg, #1B1815 0%, #342B22 52%, #181410 100%);
+      border: 1px solid rgba(229, 198, 135, 0.24);
+      box-shadow: 0 14px 30px rgba(24, 18, 12, 0.2);
+    }
+    html.dark .apple-wallet-card {
+      background: linear-gradient(135deg, #27221D 0%, #141210 58%, #34281B 100%);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.58);
+    }
+
+    /* Progress Bar pada Prewedding Film Player */
+    #reelProgressFill {
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    #scrollProgressBar {
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+  </style>
+</head>
+
+<body class="cover-locked text-apple-lightText dark:text-apple-darkText selection:bg-wedding-champagne selection:text-wedding-obsidian">
+  <!-- Curtain Reveal Panels (Transisi Terakota Silk saat membuka undangan) -->
+  <div id="curtainLeft" class="curtain-panel left" aria-hidden="true"></div>
+  <div id="curtainRight" class="curtain-panel right" aria-hidden="true"></div>
+
+  <!-- 2px Top Scroll Progress Hairline -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-[2px] bg-transparent pointer-events-none" aria-hidden="true">
+    <div id="scrollProgressBar" class="h-full w-full bg-wedding-champagne dark:bg-apple-champagneLight"></div>
+  </div>
+
+  <!-- Lightweight GPU Ambient Mesh Background -->
+  <div class="ambient-mesh" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       1. COVER PEMBUKA ALA iOS LOCK SCREEN + CURTAIN & SLOW-MO VIDEO REEL
+  ====================================================================== -->
+  <div
+    id="coverOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Pembuka Undangan Pernikahan" 
+    class="fixed inset-0 z-50 bg-[#14100E] overflow-y-auto overflow-x-hidden"
+  >
+    <!-- Dual-Buffer Full-Bleed Prewedding Video + Animated Canvas Fallback -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+      <video id="coverVidA" class="reel-layer video-stabilized grade-ivory" autoplay muted playsinline preload="metadata"></video>
+      <video id="coverVidB" class="reel-layer video-stabilized grade-ivory" muted playsinline preload="metadata"></video>
+      <canvas id="coverCinemaCanvas" class="absolute inset-0 w-full h-full object-cover"></canvas>
+      <div class="prism-flare"></div>
+      <div class="film-grain"></div>
+      <div class="bloom-flash" id="coverBloomFlash"></div>
+      <div class="video-scrim-cover absolute inset-0"></div>
+    </div>
+
+    <div
+      class="relative z-10 min-h-full w-full flex flex-col justify-between items-center"
+      style="
+        padding-top: max(1rem, env(safe-area-inset-top));
+        padding-right: max(1rem, env(safe-area-inset-right));
+        padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+        padding-left: max(1rem, env(safe-area-inset-left));
+      "
+    >
+      <!-- Top Status Row -->
+      <div class="w-full max-w-md flex items-center justify-between gap-2 mb-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/45 apple-glass border border-wedding-champagneLight/30 text-white text-[11px] font-semibold tracking-wider uppercase">
+          <span class="w-2 h-2 rounded-full bg-wedding-champagneLight animate-pulse"></span>
+          <span>Prewedding Film</span>
+        </div>
+
+        <button
+          id="coverVideoToggleBtn"
+          type="button"
+          aria-label="Putar atau Jeda Video Latar"
+          class="min-h-[40px] px-3.5 py-1.5 rounded-full bg-black/45 hover:bg-black/65 apple-glass border border-white/20 text-white text-[11px] font-medium inline-flex items-center gap-1.5 transition"
+        >
+          <span id="coverVideoIcon">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </span>
+          <span id="coverVideoStatusText">Slow-Mo Aktif</span>
+        </button>
+      </div>
+
+      <!-- Lock Screen Card -->
+      <div class="my-auto w-full max-w-md rounded-[30px] bg-[#FAF6F0]/86 dark:bg-[#171412]/84 apple-glass border border-wedding-champagne/30 dark:border-wedding-champagneLight/25 shadow-2xl p-6 sm:p-9 text-center">
+        <div class="mb-4">
+          <p id="lockScreenDate" class="text-[11px] font-semibold tracking-wider uppercase text-apple-lightSub dark:text-white/75">
+            Selasa, 12 Januari 2027
+          </p>
+          <p
+            id="lockScreenClock"
+            class="font-bold tracking-tight text-apple-lightText dark:text-white tabular-nums mt-0.5 leading-none"
+            style="font-size: clamp(2.5rem, 11vw, 3.75rem);"
+          >
+            09:00
+          </p>
+        </div>
+
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-wedding-champagne/18 dark:bg-apple-champagne/20 text-apple-blue dark:text-apple-champagneLight apple-eyebrow mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
+          The Wedding Invitation
+        </span>
+
+        <h1 id="coverCoupleName" class="text-4xl sm:text-5xl font-bold apple-title mb-1.5 text-apple-lightText dark:text-white">
+          Dedy <span class="font-serif italic font-normal text-wedding-terracotta dark:text-apple-champagneLight">&amp;</span> Enninta
+        </h1>
+        <p class="text-xs sm:text-sm text-apple-lightSub dark:text-white/75 mb-5" id="coverVenueLine">
+          Grand Ballroom Hotel Mulia, Jakarta 
+        </p>
+
+        <!-- Personalisasi Nama Tamu -->
+        <div class="w-full rounded-2xl bg-white/80 dark:bg-black/45 border border-wedding-champagne/20 dark:border-white/[0.12] p-3.5 mb-5 text-left">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-apple-lightMuted dark:text-white/65">
+              Kepada Yth. Bapak/Ibu/Saudara/i
+            </span>
+            <button
+              type="button"
+              id="toggleEditGuestBtn"
+              class="min-h-[32px] px-2 -mr-2 text-[11px] font-semibold text-apple-blue dark:text-apple-champagneLight hover:underline"
+            >
+              Ubah Nama
+            </button>
+          </div>
+
+          <p id="guestDisplayCover" title="Ketuk untuk mengubah nama tamu" class="cursor-pointer text-base font-semibold tracking-tight text-apple-lightText dark:text-white break-words">
+            Tamu Undangan
+          </p>
+
+          <div id="guestEditWrap" class="hidden mt-2.5">
+            <label for="guestNameInput" class="sr-only">Nama Tamu Undangan</label>
+            <input
+              type="text"
+              id="guestNameInput"
+              value=""
+              placeholder="Contoh: Budi Santoso & Partner"
+              class="w-full min-h-[44px] px-3.5 py-2 text-[16px] md:text-sm rounded-xl bg-white dark:bg-[#24201C] border border-wedding-champagne/30 dark:border-white/20 text-apple-lightText dark:text-white focus:outline-none focus:ring-2 focus:ring-wedding-champagne"
+            />
+          </div>
+        </div>
+
+        <button
+          id="openInvitationBtn"
+          type="button"
+          class="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-wedding-obsidian hover:bg-[#2C2621] dark:bg-apple-champagne dark:hover:bg-apple-champagneLight dark:text-apple-goldText active:scale-[0.985] text-[#FAF6F0] font-semibold text-[15px] shadow-lg shadow-black/20 dark:shadow-apple-champagne/25 transition-all inline-flex items-center justify-center gap-2"
+        >
+          <span>Buka Undangan</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+
+        <p class="text-[11px] text-apple-lightSub dark:text-white/65 mt-3.5">
+          Semoga Lancar dan selamat ya PALLL 
+        </p>
+      </div>
+
+      <div class="h-2 shrink-0" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2A. DESKTOP (md+) FLOATING DYNAMIC ISLAND NAVIGATION
+  ====================================================================== -->
+  <header
+    class="hidden md:flex fixed top-0 left-0 right-0 z-40 justify-center pointer-events-none"
+    style="padding-top: max(1rem, env(safe-area-inset-top)); padding-inline: 1.5rem;"
+  >
+    <nav aria-label="Navigasi Utama Desktop" class="dynamic-island pointer-events-auto rounded-full px-2.5 py-2 flex items-center gap-1.5">
+      <div class="flex items-center gap-1 text-xs font-medium text-white/75">
+        <a href="#beranda" data-nav-target="beranda" class="nav-pill px-3 py-2 rounded-full hover:text-white hover:bg-white/10 transition whitespace-nowrap">Beranda</a>
+        <a href="#kisah" data-nav-target="kisah" class="nav-pill px-3 py-2 rounded-full hover:text-white hover:bg-white/10 transition whitespace-nowrap">Kisah</a>
+        <a href="#mempelai" data-nav-target="mempelai" class="nav-pill px-3 py-2 rounded-full hover:text-white hover:bg-white/10 transition whitespace-nowrap">Mempelai</a>
+        <a href="#acara" data-nav-target="acara" class="nav-pill px-3 py-2 rounded-full hover:text-white hover:bg-white/10 transition whitespace-nowrap">Acara</a>
+        <a href="#galeri" data-nav-target="galeri" class="nav-pill px-3 py-2 rounded-full hover:text-white hover:bg-white/10 transition whitespace-nowrap">Galeri</a>
+        <a href="#rsvp" data-nav-target="rsvp" class="nav-pill px-3 py-2 rounded-full hover:text-white hover:bg-white/10 transition whitespace-nowrap">RSVP</a>
+      </div>
+
+      <div class="h-4 w-[1px] bg-white/15 mx-0.5 shrink-0"></div>
+
+      <button type="button" data-action="toggle-video" aria-label="Putar atau Jeda Video Latar" title="Video Latar" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition">
+        <svg class="video-icon-pause w-4 h-4 text-wedding-champagneLight" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="video-icon-play w-4 h-4 text-white/75 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      </button>
+
+      <button type="button" data-action="toggle-music" aria-label="Putar atau Jeda Musik Piano" title="Musik Ambient Piano" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition">
+        <span class="eq-visualizer flex items-end gap-[2px] h-3">
+          <span class="eq-bar-1 w-[2px] h-3 bg-wedding-champagneLight rounded-full origin-bottom"></span>
+          <span class="eq-bar-2 w-[2px] h-3 bg-wedding-champagneLight rounded-full origin-bottom"></span>
+          <span class="eq-bar-3 w-[2px] h-3 bg-wedding-champagneLight rounded-full origin-bottom"></span>
+        </span>
+      </button>
+
+      <button type="button" data-action="toggle-theme" aria-label="Ubah Tema Terang atau Gelap" title="Ivory Light / Obsidian Dark" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition">
+        <svg class="icon-sun w-4 h-4 hidden text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon w-4 h-4 text-wedding-champagneLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+
+      <button type="button" data-action="share-invite" aria-label="Bagikan Undangan" title="Bagikan Undangan" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       2B. SMARTPHONE (< md) TOP UTILITY CAPSULE
+  ====================================================================== -->
+  <div
+    class="md:hidden fixed top-0 left-0 right-0 z-40 flex items-center justify-between pointer-events-none"
+    style="
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+    "
+  >
+    <a
+      href="#beranda"
+      class="dynamic-island pointer-events-auto min-h-[42px] px-3.5 rounded-full inline-flex items-center gap-1.5 text-white text-xs font-semibold tracking-wide"
+    >
+      <span class="font-serif italic text-sm text-apple-champagneLight" id="mobileMonogram">R &amp; N</span>
+    </a>
+
+    <div class="dynamic-island pointer-events-auto rounded-full p-1 flex items-center gap-0.5">
+      <button type="button" data-action="toggle-video" aria-label="Putar atau Jeda Video" class="w-10 h-10 rounded-full hover:bg-white/15 text-white flex items-center justify-center transition">
+        <svg class="video-icon-pause w-4 h-4 text-wedding-champagneLight" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="video-icon-play w-4 h-4 text-white/75 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      </button>
+      <button type="button" data-action="toggle-music" aria-label="Musik Piano" class="w-10 h-10 rounded-full hover:bg-white/15 text-white flex items-center justify-center transition">
+        <span class="eq-visualizer flex items-end gap-[2px] h-3">
+          <span class="eq-bar-1 w-[2px] h-3 bg-wedding-champagneLight rounded-full origin-bottom"></span>
+          <span class="eq-bar-2 w-[2px] h-3 bg-wedding-champagneLight rounded-full origin-bottom"></span>
+          <span class="eq-bar-3 w-[2px] h-3 bg-wedding-champagneLight rounded-full origin-bottom"></span>
+        </span>
+      </button>
+      <button type="button" data-action="toggle-theme" aria-label="Ubah Tema" class="w-10 h-10 rounded-full hover:bg-white/15 text-white flex items-center justify-center transition">
+        <svg class="icon-sun w-4 h-4 hidden text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon w-4 h-4 text-wedding-champagneLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <button type="button" data-action="share-invite" aria-label="Bagikan Undangan" class="w-10 h-10 rounded-full hover:bg-white/15 text-white flex items-center justify-center transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2C. SMARTPHONE (< md) FLOATING iOS BOTTOM TAB BAR
+  ====================================================================== -->
+  <nav
+    aria-label="Navigasi Bawah Mobile"
+    class="md:hidden fixed left-0 right-0 bottom-0 z-40 flex justify-center pointer-events-none"
+    style="
+      padding-bottom: max(0.7rem, env(safe-area-inset-bottom));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+    "
+  >
+    <div class="mobile-tab-bar pointer-events-auto w-full max-w-sm rounded-full px-1.5 py-1.5 grid grid-cols-5 gap-0.5">
+      <a href="#beranda" data-nav-target="beranda" class="mobile-tab min-h-[48px] rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-apple-lightMuted dark:text-apple-darkSub transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span>Beranda</span>
+      </a>
+      <a href="#acara" data-nav-target="acara" class="mobile-tab min-h-[48px] rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-apple-lightMuted dark:text-apple-darkSub transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="4"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Acara</span>
+      </a>
+      <a href="#galeri" data-nav-target="galeri" class="mobile-tab min-h-[48px] rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-apple-lightMuted dark:text-apple-darkSub transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-4.5-4.5L7 19"/></svg>
+        <span>Galeri</span>
+      </a>
+      <a href="#rsvp" data-nav-target="rsvp" class="mobile-tab min-h-[48px] rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-apple-lightMuted dark:text-apple-darkSub transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>RSVP</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       KONTEN UTAMA UNDANGAN
+  ====================================================================== -->
+  <main
+    class="max-w-4xl mx-auto px-3.5 sm:px-6 space-y-7 sm:space-y-10"
+    style="
+      padding-top: max(4.75rem, calc(env(safe-area-inset-top) + 4.25rem));
+      padding-bottom: max(6.75rem, calc(env(safe-area-inset-bottom) + 5.75rem));
+    "
+  >
+    <!-- 3. CINEMATIC HERO SECTION & ANTIQUE ROMAN CLOCK WATERMARK -->
+    <section id="beranda" class="bento-card apple-glass p-5 sm:p-10 text-center relative overflow-hidden">
+      <!-- Background Dual-Buffer Video + Canvas + Clock Watermark -->
+      <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <video id="heroVidA" class="reel-layer video-stabilized grade-ivory" autoplay muted playsinline preload="metadata"></video>
+        <video id="heroVidB" class="reel-layer video-stabilized grade-ivory" muted playsinline preload="metadata"></video>
+        <canvas id="heroCinemaCanvas" class="absolute inset-0 w-full h-full object-cover"></canvas>
+        <!-- Watermark Jam Romawi Antik (Echoing Backdrop Asli Prewedding) -->
+        <svg class="clock-watermark text-wedding-champagne dark:text-apple-champagneLight" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="200" cy="200" r="190" stroke-width="2.2"/>
+          <circle cx="200" cy="200" r="176" stroke-width="0.9"/>
+          <circle cx="200" cy="200" r="132" stroke-width="1.4"/>
+          <circle cx="200" cy="200" r="18" stroke-width="1.5"/>
+          <g font-family="Playfair Display, Georgia, serif" font-size="22" font-weight="500" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">
+            <text x="200" y="46">XII</text>
+            <text x="277" y="67" transform="rotate(30 277 67)">I</text>
+            <text x="333" y="123" transform="rotate(60 333 123)">II</text>
+            <text x="354" y="200" transform="rotate(90 354 200)">III</text>
+            <text x="333" y="277" transform="rotate(120 333 277)">IV</text>
+            <text x="277" y="333" transform="rotate(150 277 333)">V</text>
+            <text x="200" y="354" transform="rotate(180 200 354)">VI</text>
+            <text x="123" y="333" transform="rotate(210 123 333)">VII</text>
+            <text x="67" y="277" transform="rotate(240 67 277)">VIII</text>
+            <text x="46" y="200" transform="rotate(270 46 200)">IX</text>
+            <text x="67" y="123" transform="rotate(300 67 123)">X</text>
+            <text x="123" y="67" transform="rotate(330 123 67)">XI</text>
+          </g>
+          <path d="M200 200 L200 84 M200 200 L282 162" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="prism-flare"></div>
+        <div class="video-scrim-hero absolute inset-0"></div>
+      </div>
+
+      <!-- Bar Header Minimalis -->
+      <div class="relative z-20 flex items-center justify-between gap-2 mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/85 dark:bg-black/50 border border-wedding-champagne/25 dark:border-white/[0.12] text-[11px] font-semibold tracking-wider uppercase shadow-sm">
+          <span id="heroLiveDot" class="w-2 h-2 rounded-full bg-wedding-terracotta animate-pulse"></span>
+          <span id="heroLiveLabel">Timeless Reel</span>
+        </div>
+
+        <div class="relative">
+          <button
+            id="scenePopoverToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="scenePopoverPanel"
+            class="min-h-[40px] px-3.5 py-1.5 rounded-full bg-white/85 dark:bg-black/50 hover:bg-white dark:hover:bg-black/70 border border-wedding-champagne/25 dark:border-white/[0.14] text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition"
+          >
+            <svg class="w-3.5 h-3.5 text-apple-blue dark:text-apple-champagneLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/></svg>
+            <span>Suasana</span>
+          </button>
+
+          <div
+            id="scenePopoverPanel"
+            class="popover-panel is-closed absolute right-0 mt-2 w-72 rounded-2xl bg-[#FAF6F0]/95 dark:bg-[#1C1815]/95 apple-glass border border-wedding-champagne/25 dark:border-white/[0.15] shadow-2xl p-3 text-left space-y-2 z-30"
+          >
+            <div class="flex items-center justify-between px-1 pb-1 border-b border-wedding-champagne/15 dark:border-white/[0.08]">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-apple-lightMuted dark:text-apple-darkSub">Atmosfer &amp; Reel</span>
+              <button
+                id="heroVideoToggleBtn"
+                type="button"
+                class="min-h-[32px] px-2.5 rounded-full bg-wedding-cream dark:bg-white/10 text-[11px] font-semibold inline-flex items-center gap-1 transition"
+              >
+                <svg class="video-icon-pause w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <svg class="video-icon-play w-3 h-3 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                <span id="popoverPlayLabel">Jeda</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-1" id="sceneButtonsContainer"></div>
+
+            <div class="pt-1.5 border-t border-wedding-champagne/15 dark:border-white/[0.08] space-y-1.5">
+              <label
+                for="customVideoUpload"
+                class="cursor-pointer w-full min-h-[40px] px-3 rounded-xl bg-wedding-cream dark:bg-white/10 hover:bg-wedding-champagne/20 dark:hover:bg-white/15 text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+              >
+                <svg class="w-3.5 h-3.5 text-apple-blue dark:text-apple-champagneLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+                <span>Muat Video Prewedding (.mp4)</span>
+              </label>
+              <input id="customVideoUpload" type="file" multiple accept="video/mp4,video/quicktime,video/webm" class="hidden" />
+
+              <button
+                type="button"
+                data-action="replay-cover"
+                class="w-full min-h-[38px] px-3 rounded-xl text-xs font-medium text-apple-lightSub dark:text-apple-darkSub hover:text-apple-lightText dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/10 transition"
+              >
+                Putar Ulang Tirai Pembuka
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Konten Utama Hero -->
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/80 dark:bg-black/40 border border-wedding-champagne/20 dark:border-white/[0.1] text-xs text-apple-lightSub dark:text-white/80 mb-4 max-w-full hero-guest">
+          <span class="truncate">Kepada Yth. <strong id="guestDisplayHero" class="font-semibold text-apple-lightText dark:text-white">Tamu Undangan</strong></span>
+        </div>
+
+        <div>
+          <span class="inline-block px-4 py-1.5 rounded-full bg-wedding-champagne/18 dark:bg-apple-champagne/20 text-apple-blue dark:text-apple-champagneLight apple-eyebrow mb-4 hero-kicker">
+            Timeless Love &bull; Prewedding Edition
+          </span>
+        </div>
+
+        <h2 id="heroCoupleName" class="text-5xl sm:text-7xl font-bold apple-title mb-4">
+          Dedy <span class="font-serif italic font-normal text-wedding-terracotta dark:text-apple-champagneLight">&amp;</span> Enninta
+        </h2>
+
+        
+
+        <!-- Live Countdown Timer -->
+        <div class="max-w-md mx-auto mb-8">
+          <div class="grid grid-cols-4 gap-2 sm:gap-3.5">
+            <div class="countdown-cell rounded-2xl bg-white/85 dark:bg-black/50 apple-glass border border-wedding-champagne/20 dark:border-white/[0.12] py-3 px-1.5">
+              <span id="cdDays" class="block text-2xl sm:text-3xl font-bold tracking-tight tabular-nums">00</span>
+              <span class="text-[11px] font-medium text-apple-lightMuted dark:text-white/75">Hari</span>
+            </div>
+            <div class="countdown-cell rounded-2xl bg-white/85 dark:bg-black/50 apple-glass border border-wedding-champagne/20 dark:border-white/[0.12] py-3 px-1.5">
+              <span id="cdHours" class="block text-2xl sm:text-3xl font-bold tracking-tight tabular-nums">00</span>
+              <span class="text-[11px] font-medium text-apple-lightMuted dark:text-white/75">Jam</span>
+            </div>
+            <div class="countdown-cell rounded-2xl bg-white/85 dark:bg-black/50 apple-glass border border-wedding-champagne/20 dark:border-white/[0.12] py-3 px-1.5">
+              <span id="cdMins" class="block text-2xl sm:text-3xl font-bold tracking-tight tabular-nums">00</span>
+              <span class="text-[11px] font-medium text-apple-lightMuted dark:text-white/75">Menit</span>
+            </div>
+            <div class="countdown-cell rounded-2xl bg-white/85 dark:bg-black/50 apple-glass border border-wedding-champagne/20 dark:border-white/[0.12] py-3 px-1.5">
+              <span id="cdSecs" class="block text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-apple-blue dark:text-apple-champagneLight">00</span>
+              <span class="text-[11px] font-medium text-apple-lightMuted dark:text-white/75">Detik</span>
+            </div>
+          </div>
+          <p id="countdownStatus" class="inline-block text-xs font-medium text-apple-lightSub dark:text-white/80 mt-3 px-3 py-1 rounded-full bg-white/65 dark:bg-black/35">
+            Selasa, 12 Januari 2027 &bull; Pukul 08.00 WIB
+          </p>
+        </div>
+
+        <!-- Primary CTAs + Kalender Popover -->
+        <div class="hero-actions flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
+          <div class="relative sm:w-auto">
+            <button
+              id="calendarMenuToggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="calendarMenuPanel"
+              class="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-full bg-wedding-obsidian hover:bg-[#2C2621] dark:bg-apple-champagne dark:hover:bg-apple-champagneLight dark:text-apple-goldText text-[#FAF6F0] font-semibold text-[15px] shadow-md shadow-black/15 dark:shadow-apple-champagne/20 transition inline-flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="4"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>Simpan ke Kalender</span>
+              <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            <div
+              id="calendarMenuPanel"
+              class="popover-panel is-closed absolute left-0 right-0 sm:left-auto sm:right-auto sm:min-w-[230px] mt-2 rounded-2xl bg-[#FAF6F0]/95 dark:bg-[#1C1815]/95 apple-glass border border-wedding-champagne/25 dark:border-white/[0.15] shadow-2xl p-2 z-30 text-left space-y-1"
+            >
+              <a
+                id="googleCalendarLink"
+                href="https://calendar.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full min-h-[44px] px-3.5 rounded-xl hover:bg-wedding-cream dark:hover:bg-white/10 text-sm font-medium flex items-center gap-2.5 transition"
+              >
+                <svg class="w-4 h-4 text-apple-blue dark:text-apple-champagneLight shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M8 2v4m8-4v4M3 10h18"/></svg>
+                <span>Google Calendar</span>
+              </a>
+              <button
+                id="downloadIcsBtn"
+                type="button"
+                class="w-full min-h-[44px] px-3.5 rounded-xl hover:bg-wedding-cream dark:hover:bg-white/10 text-sm font-medium flex items-center gap-2.5 transition"
+              >
+                <svg class="w-4 h-4 text-apple-blue dark:text-apple-champagneLight shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                <span>Unduh File (.ics)</span>
+              </button>
+            </div>
+          </div>
+
+          <a
+            id="heroMapsLink"
+            href="https://maps.app.goo.gl/S11sZAaFqeELfTum9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-full bg-white/85 dark:bg-white/12 hover:bg-white dark:hover:bg-white/20 apple-glass text-apple-lightText dark:text-white font-medium text-[15px] border border-wedding-champagne/25 dark:border-white/[0.15] transition inline-flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 text-apple-blue dark:text-apple-champagneLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+            <span>Buka Lokasi Maps</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3B. PREWEDDING CINEMA REEL (TRANSISI ANTAR FOOTAGE, SLOW-MO & GRADE)
+    ====================================================================== -->
+    <section id="film" class="reveal-section space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
+        <div>
+          <p class="apple-eyebrow text-apple-blue dark:text-apple-champagneLight">Curated Prewedding Reel</p>
+          <h3 class="text-2xl sm:text-3xl font-bold apple-heading mt-1">Film &amp; Transisi Prewedding</h3>
+        </div>
+
+        <label
+          for="reelMultiUpload"
+          class="cursor-pointer self-start sm:self-auto min-h-[42px] px-4 py-2 rounded-full bg-wedding-obsidian dark:bg-apple-champagne text-[#FAF6F0] dark:text-apple-goldText text-xs font-semibold shadow-sm hover:opacity-90 transition inline-flex items-center gap-2"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+          <span>Pilih Footage (.mp4)</span>
+        </label>
+        <input id="reelMultiUpload" type="file" multiple accept="video/mp4,video/quicktime,video/webm" class="hidden" />
+      </div>
+
+      <div class="bento-card p-3.5 sm:p-5 space-y-4">
+        <!-- Layar Bioskop 16:9 dengan Dual-Buffer A/B Crossfade -->
+        <div class="relative w-full aspect-[16/9] rounded-[22px] overflow-hidden bg-[#161210] border border-wedding-champagne/25 shadow-xl">
+          <video id="reelVidA" class="reel-layer video-stabilized grade-ivory" autoplay muted playsinline preload="metadata"></video>
+          <video id="reelVidB" class="reel-layer video-stabilized grade-ivory" muted playsinline preload="metadata"></video>
+          <canvas id="reelFallbackCanvas" class="absolute inset-0 w-full h-full object-cover"></canvas>
+          <div class="prism-flare"></div>
+          <div class="film-grain"></div>
+          <div class="bloom-flash" id="reelBloomFlash"></div>
+
+          <!-- Top Badges -->
+          <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2 pointer-events-none">
+            <span class="px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-white text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-wedding-champagneLight animate-pulse"></span>
+              <span id="reelSceneBadge">01 · Curtain Reveal</span>
+            </span>
+            <span id="reelSourceStatus" class="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-white/85 text-[10px] font-medium">
+              Preview Mode
+            </span>
+          </div>
+
+          <!-- Bottom Cinematic Caption + Controls -->
+          <div class="absolute bottom-0 left-0 right-0 z-10 p-3.5 sm:p-5 bg-gradient-to-t from-black/80 via-black/35 to-transparent flex items-end justify-between gap-3">
+            <div class="text-left text-white min-w-0">
+              <p class="font-serif italic text-base sm:text-xl leading-tight truncate" id="reelCaptionTitle">“Awal pertemuan di balik tirai waktu”</p>
+              <p class="text-[11px] text-white/75 mt-0.5 truncate" id="reelCaptionSub">Rekomendasi klip: MVI_4730.MP4 &bull; Slow-Mo 0.65x</p>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="reelPrevBtn" aria-label="Adegan Sebelumnya" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white flex items-center justify-center transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <button type="button" id="reelPlayPauseBtn" aria-label="Putar atau Jeda Reel" class="w-10 h-10 rounded-full bg-wedding-champagne hover:bg-wedding-champagneLight text-wedding-obsidian flex items-center justify-center transition shadow">
+                <svg class="video-icon-pause w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <svg class="video-icon-play w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              </button>
+              <button type="button" id="reelNextBtn" aria-label="Adegan Berikutnya" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white flex items-center justify-center transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Line -->
+          <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-white/20 z-20">
+            <div id="reelProgressFill" class="h-full w-full bg-wedding-champagneLight"></div>
+          </div>
+        </div>
+
+        <!-- Playlist Klip Seleksi -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="reelClipPills"></div>
+
+        <!-- Kontrol Cepat: Transisi · Slow-Mo · Color Grade · Stabilizer Crop -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-wedding-champagne/15 dark:border-white/[0.08]">
+          <div class="space-y-1">
+            <label for="transitionSelect" class="block text-[10px] font-semibold uppercase tracking-wider text-apple-lightMuted dark:text-apple-darkSub">Gaya Transisi</label>
+            <select id="transitionSelect" class="w-full min-h-[40px] px-3 rounded-xl bg-wedding-cream dark:bg-[#211E1B] border border-wedding-champagne/20 dark:border-white/10 text-xs font-medium">
+              <option value="crossfade">Crossfade Halus</option>
+              <option value="bloom">Warm Bloom Flash</option>
+              <option value="curtain">Silk Curtain Reveal</option>
+              <option value="slide">Soft Cinema Slide</option>
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <label for="speedSelect" class="block text-[10px] font-semibold uppercase tracking-wider text-apple-lightMuted dark:text-apple-darkSub">Kecepatan Slow-Mo</label>
+            <select id="speedSelect" class="w-full min-h-[40px] px-3 rounded-xl bg-wedding-cream dark:bg-[#211E1B] border border-wedding-champagne/20 dark:border-white/10 text-xs font-medium">
+              <option value="0.5">0.50x Ultra Slow</option>
+              <option value="0.65" selected>0.65x Silky Prewed</option>
+              <option value="0.8">0.80x Soft Slow</option>
+              <option value="1">1.00x Normal</option>
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <label for="gradeSelect" class="block text-[10px] font-semibold uppercase tracking-wider text-apple-lightMuted dark:text-apple-darkSub">Color Grade</label>
+            <select id="gradeSelect" class="w-full min-h-[40px] px-3 rounded-xl bg-wedding-cream dark:bg-[#211E1B] border border-wedding-champagne/20 dark:border-white/10 text-xs font-medium">
+              <option value="grade-ivory" selected>Ivory Champagne</option>
+              <option value="grade-golden">Golden Clock</option>
+              <option value="grade-terracotta">Terracotta Silk</option>
+              <option value="grade-bw">Classic Monochrome</option>
+              <option value="grade-original">Original Footage</option>
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-apple-lightMuted dark:text-apple-darkSub">Crop Stabilisasi</span>
+            <button id="stabilizeToggleBtn" type="button" aria-pressed="true" class="w-full min-h-[40px] px-3 rounded-xl bg-wedding-obsidian dark:bg-apple-champagne text-[#FAF6F0] dark:text-apple-goldText text-xs font-semibold flex items-center justify-between transition">
+              <span>Micro-Drift Crop</span>
+              <span id="stabilizeBadge" class="text-[10px] opacity-90">ON</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-apple-lightMuted dark:text-apple-darkSub leading-relaxed">
+          Tips: Klik <strong>Pilih Footage (.mp4)</strong> lalu pilih langsung klip hasil stabilisasi + footage pilihan (urutan ideal: <code class="px-1.5 py-0.5 rounded bg-wedding-cream dark:bg-white/10">MVI_4730</code>, <code class="px-1.5 py-0.5 rounded bg-wedding-cream dark:bg-white/10">MVI_4751</code>, <code class="px-1.5 py-0.5 rounded bg-wedding-cream dark:bg-white/10">MVI_4755_slowmo</code>, <code class="px-1.5 py-0.5 rounded bg-wedding-cream dark:bg-white/10">MVI_4750</code>, <code class="px-1.5 py-0.5 rounded bg-wedding-cream dark:bg-white/10">MVI_4787</code>) untuk melihat transisi langsung di browser. Saat deploy ke hosting, letakkan file video di folder <code class="px-1.5 py-0.5 rounded bg-wedding-cream dark:bg-white/10">videos/</code> sesuai <code class="px-1.5 py-0.5 rounded bg-wedding-cream dark:bg-white/10">INVITATION_CONFIG.videoScenes</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. INTERACTIVE LOVE STORY (5 CHAPTER VERBATIM + SWIPE + TIMELINE)
+    ====================================================================== -->
+    <section id="kisah" class="reveal-section space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
+        <div>
+          <p class="apple-eyebrow text-apple-blue dark:text-apple-champagneLight">Our Love Story</p>
+          <h3 class="text-2xl sm:text-3xl font-bold apple-heading mt-1">Perjalanan Cinta Kami</h3>
+        </div>
+
+        <button
+          id="toggleStoryModeBtn"
+          type="button"
+          class="self-start sm:self-auto min-h-[44px] px-4 py-2 rounded-full bg-white/85 dark:bg-[#211E1B] hover:bg-white dark:hover:bg-[#2B2723] border border-wedding-champagne/20 dark:border-white/[0.12] text-xs font-semibold text-apple-lightText dark:text-white shadow-sm transition inline-flex items-center gap-2"
+        >
+          <svg class="w-3.5 h-3.5 text-apple-blue dark:text-apple-champagneLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span id="storyModeLabel">Mode Baca Semua Chapter</span>
+        </button>
+      </div>
+
+      <div id="interactiveStoryCard" class="bento-card p-5 sm:p-9 relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-24 -bottom-24 w-72 h-72 rounded-full bg-wedding-champagne/10 dark:bg-apple-champagne/10 blur-3xl"></div>
+
+        <div class="grid grid-cols-5 gap-1.5 mb-3" role="tablist" aria-label="Progres Chapter Kisah Cinta" id="storyProgressContainer"></div>
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-5 no-scrollbar" id="chapterPillsContainer"></div>
+
+        <div id="storySwipeArea" class="min-h-[250px] sm:min-h-[220px] flex flex-col justify-between">
+          <div id="activeChapterContent" class="story-animate space-y-4">
+            <div class="flex items-center gap-3.5">
+              <div id="chapterIconBox" class="w-12 h-12 rounded-2xl bg-wedding-champagne/15 dark:bg-apple-champagne/15 text-apple-blue dark:text-apple-champagneLight flex items-center justify-center shrink-0"></div>
+              <div>
+                <span id="chapterNumberLabel" class="apple-eyebrow text-apple-blue dark:text-apple-champagneLight">Chapter 01</span>
+                <h4 id="chapterTitle" class="text-xl sm:text-2xl font-bold apple-heading mt-0.5">Pertemuan yang Tak Terduga</h4>
+              </div>
+            </div>
+            <p id="chapterNarrative" class="text-[15px] sm:text-base text-apple-lightSub dark:text-apple-darkSub leading-[1.78] pt-1"></p>
+          </div>
+
+          <div class="mt-7 pt-4 border-t border-wedding-champagne/15 dark:border-white/[0.08] flex items-center justify-between gap-2">
+            <button
+              id="prevChapterBtn"
+              type="button"
+              class="min-h-[44px] px-4 rounded-full bg-wedding-cream dark:bg-[#211E1B] hover:bg-wedding-champagne/20 dark:hover:bg-white/15 disabled:opacity-35 disabled:pointer-events-none text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              <span>Sebelumnya</span>
+            </button>
+
+            <span id="chapterPageIndicator" class="text-xs font-medium text-apple-lightMuted dark:text-apple-darkSub tabular-nums">01 / 05</span>
+
+            <button
+              id="nextChapterBtn"
+              type="button"
+              class="min-h-[44px] px-5 rounded-full bg-wedding-obsidian hover:bg-[#2C2621] dark:bg-apple-champagne dark:hover:bg-apple-champagneLight dark:text-apple-goldText text-[#FAF6F0] text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm transition"
+            >
+              <span id="nextChapterLabel">Selanjutnya</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="allChaptersTimeline" class="hidden space-y-4"></div>
+    </section>
+
+    <!-- =====================================================================
+         5. PROFIL MEMPELAI
+    ====================================================================== -->
+    <section id="mempelai" class="reveal-section space-y-4">
+      <div class="px-1">
+        <p class="apple-eyebrow text-apple-lightMuted dark:text-apple-darkSub">Mempelai Berbahagia</p>
+        <h3 class="text-2xl sm:text-3xl font-bold apple-heading mt-1">Dua Hati, Satu Tujuan</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6" id="coupleCardsContainer"></div>
+    </section>
+
+    <!-- =====================================================================
+         6. DETAIL ACARA & DRESS CODE SWATCHES (SELARAS DENGAN FOOTAGE)
+    ====================================================================== -->
+    <section id="acara" class="reveal-section space-y-4">
+      <div class="px-1">
+        <p class="apple-eyebrow text-apple-lightMuted dark:text-apple-darkSub">Rangkaian Acara</p>
+        <h3 class="text-2xl sm:text-3xl font-bold apple-heading mt-1">Waktu, Lokasi &amp; Dress Code</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div class="bento-card bento-card-hover p-6 sm:p-8 flex flex-col justify-between" data-session="akad">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-wedding-champagne/15 dark:bg-apple-champagne/15 text-apple-blue dark:text-apple-champagneLight flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
+            </div>
+            <span class="apple-eyebrow text-apple-lightMuted dark:text-apple-darkSub">Sesi Pertama</span>
+            <h4 class="text-2xl font-bold apple-heading mt-1 mb-2">Persiapan &amp; Pemberkatan</h4>
+            <p class="text-sm font-semibold text-apple-lightText dark:text-white" data-date-display>Senin, 11 Januari 2027</p>
+                        <p class="text-sm text-apple-lightSub dark:text-apple-darkSub mt-0.5" id="akadTimeText">10.00 sampai selesai</p>
+                        <p class="text-xs text-apple-lightMuted dark:text-apple-darkSub mt-2">GBKP RG.Ujung Semangat Maju Desa SukaMaju</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-wedding-champagne/15 dark:border-white/[0.08]">
+            <p class="text-xs text-apple-lightMuted dark:text-apple-darkSub">Kerja/Pernikahan dengan Adat Karo.</p>
+          </div>
+        </div>
+
+        <div class="bento-card bento-card-hover p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-wedding-champagne/15 dark:bg-apple-champagne/15 text-apple-blue dark:text-apple-champagneLight flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+            </div>
+            <span class="apple-eyebrow text-apple-lightMuted dark:text-apple-darkSub">Sesi Kedua</span>
+            <h4 class="text-2xl font-bold apple-heading mt-1 mb-2">Kerja/Pernikahan Adat Karo</h4>
+            <p class="text-sm font-semibold text-apple-lightText dark:text-white" data-date-display>Selasa, 12 Januari 2027</p>
+            <p class="text-sm text-apple-lightSub dark:text-apple-darkSub mt-0.5" id="resepsiTimeText">08.00-Selesai</p>
+              <p class="text-xs text-apple-lightMuted dark:text-apple-darkSub mt-2" data-venue-name>Grand Ballroom Hotel Mulia, Jakarta</p>
+          </div> 
+
+          <div class="mt-5 pt-4 border-t border-wedding-champagne/15 dark:border-white/[0.08]">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-apple-lightMuted dark:text-apple-darkSub">Dress Code Palette</span>
+              <span class="text-[11px] font-medium text-apple-lightMuted dark:text-apple-darkSub">Formal Attire</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="dressCodeContainer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Venue Card -->
+      <div class="bento-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <span class="apple-eyebrow text-apple-blue dark:text-apple-champagneLight">Venue &amp; Navigasi</span>
+          <h4 class="text-xl sm:text-2xl font-bold apple-heading" data-venue-name>Grand Ballroom Hotel Mulia, Jakarta</h4>
+          <p id="venueAddressText" class="text-sm text-apple-lightSub dark:text-apple-darkSub max-w-xl"></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+          <a
+            id="venueMapsLink"
+            href="https://maps.google.com/?q=Hotel+Mulia+Senayan+Jakarta"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[46px] px-5 py-3 rounded-full bg-wedding-obsidian hover:bg-[#2C2621] dark:bg-apple-champagne dark:hover:bg-apple-champagneLight dark:text-apple-goldText text-[#FAF6F0] text-sm font-semibold inline-flex items-center justify-center gap-2 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+            <span>Buka Google Maps</span>
+          </a>
+
+          <button
+            id="copyAddressBtn"
+            type="button"
+            class="min-h-[46px] px-5 py-3 rounded-full bg-wedding-cream dark:bg-[#211E1B] hover:bg-wedding-champagne/20 dark:hover:bg-white/15 text-sm font-medium border border-wedding-champagne/20 dark:border-white/[0.12] inline-flex items-center justify-center gap-2 transition"
+          >
+            <svg class="w-4 h-4 copy-icon-default" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            <svg class="w-4 h-4 copy-icon-check hidden text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span class="copy-btn-label">Salin Alamat</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. GALERI BENTO & FULLSCREEN SWIPE LIGHTBOX
+    ====================================================================== -->
+    <section id="galeri" class="reveal-section space-y-5 sm:space-y-6">
+      <div class="flex flex-col gap-1 px-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="apple-eyebrow text-apple-lightMuted dark:text-apple-darkSub">Momen Terabadikan</p>
+          <h3 class="text-2xl sm:text-3xl font-bold apple-heading mt-1">Galeri Pre-Wedding</h3>
+        </div>
+        <span class="text-xs text-apple-lightMuted dark:text-apple-darkSub">Ketuk foto untuk melihat lebih jelas</span>
+      </div>
+
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+
+    <!-- =====================================================================
+         8. AMPLOP DIGITAL (APPLE WALLET METALLIC CARDS)
+    ====================================================================== -->
+    <section class="reveal-section space-y-4">
+      <div class="px-1">
+        <p class="apple-eyebrow text-apple-lightMuted dark:text-apple-darkSub">Wedding Gift</p>
+        <h3 class="text-2xl sm:text-3xl font-bold apple-heading mt-1">Amplop Digital</h3>
+      </div>
+
+      <div class="bento-card p-6 sm:p-8">
+        <p class="text-sm text-apple-lightSub dark:text-apple-darkSub max-w-2xl mb-6">
+          Doa restu Anda merupakan karunia terindah bagi kami. Apabila Anda berkenan memberikan tanda kasih secara digital, dapat melalui kartu rekening berikut:
+        </p>
+
+        <div id="bankCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         9. FORM RSVP & LIVE GUESTBOOK
+    ====================================================================== -->
+    <section id="rsvp" class="reveal-section space-y-4">
+      <div class="px-1">
+        <p class="apple-eyebrow text-apple-lightMuted dark:text-apple-darkSub">Konfirmasi Kehadiran</p>
+        <h3 class="text-2xl sm:text-3xl font-bold apple-heading mt-1">RSVP &amp; Ucapan Doa</h3>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+        <div class="lg:col-span-6 bento-card p-6 sm:p-8">
+          <form id="rsvpForm" class="space-y-5" novalidate>
+            <div>
+              <label for="rsvpName" class="block text-xs font-semibold text-apple-lightSub dark:text-apple-darkSub mb-1.5">
+                Nama Lengkap <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="rsvpName"
+                autocomplete="name"
+                placeholder="Masukkan nama lengkap Anda"
+                class="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-wedding-cream dark:bg-[#211E1B] border border-wedding-champagne/20 dark:border-white/[0.12] text-[16px] md:text-sm focus:outline-none focus:ring-2 focus:ring-wedding-champagne transition"
+              />
+              <p id="rsvpNameError" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400 mt-1.5">
+                Mohon isi nama lengkap Anda terlebih dahulu.
+              </p>
+            </div>
+
+            <div>
+              <span class="block text-xs font-semibold text-apple-lightSub dark:text-apple-darkSub mb-1.5">
+                Status Kehadiran
+              </span>
+              <div class="grid grid-cols-3 p-1 rounded-2xl bg-wedding-cream dark:bg-[#211E1B] border border-wedding-champagne/15 dark:border-white/[0.09]" role="radiogroup" aria-label="Status Kehadiran">
+                <button type="button" data-status="Hadir" class="status-segment min-h-[44px] py-2 px-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#312C27] text-apple-lightText dark:text-white shadow-sm transition">Hadir</button>
+                <button type="button" data-status="Masih Ragu" class="status-segment min-h-[44px] py-2 px-1.5 rounded-xl text-xs font-medium text-apple-lightSub dark:text-apple-darkSub transition">Masih Ragu</button>
+                <button type="button" data-status="Berhalangan" class="status-segment min-h-[44px] py-2 px-1.5 rounded-xl text-xs font-medium text-apple-lightSub dark:text-apple-darkSub transition">Berhalangan</button>
+              </div>
+              <input type="hidden" id="rsvpStatusInput" value="Hadir" />
+            </div>
+
+            <div id="attendanceExtras" class="collapsible">
+              <div class="collapsible-inner grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-0.5">
+                <div>
+                  <span class="block text-xs font-semibold text-apple-lightSub dark:text-apple-darkSub mb-1.5">Jumlah Tamu</span>
+                  <div class="flex items-center justify-between px-2 py-1.5 rounded-2xl bg-wedding-cream dark:bg-[#211E1B] border border-wedding-champagne/20 dark:border-white/[0.12]">
+                    <button type="button" id="guestMinusBtn" aria-label="Kurangi jumlah tamu" class="w-11 h-11 rounded-xl bg-white dark:bg-[#312C27] font-bold text-lg shadow-sm flex items-center justify-center active:scale-95 transition">&minus;</button>
+                    <span class="text-sm font-semibold tabular-nums"><span id="guestCountDisplay">2</span> Orang</span>
+                    <button type="button" id="guestPlusBtn" aria-label="Tambah jumlah tamu" class="w-11 h-11 rounded-xl bg-white dark:bg-[#312C27] font-bold text-lg shadow-sm flex items-center justify-center active:scale-95 transition">+</button>
+                  </div>
+                  <input type="hidden" id="guestCountInput" value="2" />
+                </div>
+
+                <div>
+                  <label for="rsvpSession" class="block text-xs font-semibold text-apple-lightSub dark:text-apple-darkSub mb-1.5">Sesi Kehadiran</label>
+                  <select
+                    id="rsvpSession"
+                    class="w-full min-h-[56px] px-3.5 py-3 rounded-2xl bg-wedding-cream dark:bg-[#211E1B] border border-wedding-champagne/20 dark:border-white/[0.12] text-[16px] md:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-wedding-champagne transition"
+                  >
+                    <option value="Akad & Resepsi">Akad &amp; Resepsi</option>
+                    <option value="Resepsi Saja">Resepsi Saja</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-baseline justify-between mb-1.5">
+                <label for="rsvpMessage" class="text-xs font-semibold text-apple-lightSub dark:text-apple-darkSub">Ucapan &amp; Doa Restu</label>
+                <span class="text-[11px] text-apple-lightMuted dark:text-apple-darkSub">Opsional</span>
+              </div>
+              <textarea
+                id="rsvpMessage"
+                rows="3"
+                placeholder="Tuliskan ucapan dan doa terbaik untuk Dedy & Enninta..."
+                class="w-full px-4 py-3 rounded-2xl bg-wedding-cream dark:bg-[#211E1B] border border-wedding-champagne/20 dark:border-white/[0.12] text-[16px] md:text-sm focus:outline-none focus:ring-2 focus:ring-wedding-champagne transition resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              id="rsvpSubmitBtn"
+              type="submit"
+              class="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-wedding-obsidian hover:bg-[#2C2621] dark:bg-apple-champagne dark:hover:bg-apple-champagneLight dark:text-apple-goldText active:scale-[0.985] text-[#FAF6F0] font-semibold text-[15px] shadow-md shadow-black/15 dark:shadow-apple-champagne/20 transition"
+            >
+              Kirim Konfirmasi &amp; Ucapan
+            </button>
+
+            <div id="rsvpSuccessBanner" class="hidden rounded-2xl bg-emerald-500/12 border border-emerald-500/25 p-4 text-sm text-emerald-800 dark:text-emerald-200 space-y-2.5" role="status" aria-live="polite">
+              <p id="rsvpSuccessText" class="font-medium leading-relaxed"></p>
+              <a
+                id="rsvpWhatsappBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hidden min-h-[42px] px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-2 transition"
+              >
+                <span>Kirim via WhatsApp</span>
+              </a>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-6 bento-card p-6 sm:p-8 flex flex-col">
+          <div class="grid grid-cols-3 gap-2.5 pb-4 mb-4 border-b border-wedding-champagne/15 dark:border-white/[0.08]">
+            <div class="rounded-2xl bg-wedding-cream dark:bg-[#211E1B] p-3 text-center">
+              <span id="statTotalGuests" class="block text-xl font-bold text-apple-blue dark:text-apple-champagneLight tabular-nums">0</span>
+              <span class="text-[11px] text-apple-lightMuted dark:text-apple-darkSub">Tamu Hadir</span>
+            </div>
+            <div class="rounded-2xl bg-wedding-cream dark:bg-[#211E1B] p-3 text-center">
+              <span id="statMaybeCount" class="block text-xl font-bold tabular-nums">0</span>
+              <span class="text-[11px] text-apple-lightMuted dark:text-apple-darkSub">Masih Ragu</span>
+            </div>
+            <div class="rounded-2xl bg-wedding-cream dark:bg-[#211E1B] p-3 text-center">
+              <span id="statWishesCount" class="block text-xl font-bold tabular-nums">0</span>
+              <span class="text-[11px] text-apple-lightMuted dark:text-apple-darkSub">Total Ucapan</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h4 class="text-sm font-bold tracking-tight">Ucapan &amp; Doa Tamu</h4>
+            <span class="text-[11px] text-apple-lightMuted dark:text-apple-darkSub">Live Guestbook</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-3 no-scrollbar" id="wishFilterBar">
+            <button type="button" data-filter="Semua" class="wish-filter-chip min-h-[36px] px-3.5 rounded-full text-xs font-semibold bg-wedding-obsidian dark:bg-apple-champagne text-[#FAF6F0] dark:text-apple-goldText whitespace-nowrap transition">Semua</button>
+            <button type="button" data-filter="Hadir" class="wish-filter-chip min-h-[36px] px-3.5 rounded-full text-xs font-medium bg-wedding-cream dark:bg-[#211E1B] text-apple-lightSub dark:text-apple-darkSub whitespace-nowrap transition">Hadir</button>
+            <button type="button" data-filter="Masih Ragu" class="wish-filter-chip min-h-[36px] px-3.5 rounded-full text-xs font-medium bg-wedding-cream dark:bg-[#211E1B] text-apple-lightSub dark:text-apple-darkSub whitespace-nowrap transition">Masih Ragu</button>
+            <button type="button" data-filter="Berhalangan" class="wish-filter-chip min-h-[36px] px-3.5 rounded-full text-xs font-medium bg-wedding-cream dark:bg-[#211E1B] text-apple-lightSub dark:text-apple-darkSub whitespace-nowrap transition">Berhalangan</button>
+          </div>
+
+          <div id="wishesList" class="space-y-3 max-h-[380px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pt-6 pb-4 text-center space-y-2.5">
+      <p id="footerCoupleName" class="text-xl font-bold tracking-tight">
+        Dedy <span class="font-serif italic font-normal text-wedding-terracotta dark:text-apple-champagneLight">&amp;</span> Enninta
+      </p>
+      <p class="text-xs text-apple-lightMuted dark:text-apple-darkSub max-w-md mx-auto leading-relaxed">
+        Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+      </p>
+      <p class="text-[11px] text-apple-lightMuted/80 dark:text-apple-darkSub/70">
+        12.01.2027 &bull; Desa Sukamaju
+      </p>
+      <div class="pt-1">
+        <button
+          type="button"
+          data-action="replay-cover"
+          class="min-h-[40px] px-4 rounded-full bg-white/75 dark:bg-white/10 hover:bg-white dark:hover:bg-white/15 border border-wedding-champagne/20 dark:border-white/[0.1] text-xs font-medium text-apple-lightSub dark:text-apple-darkSub transition"
+        >
+          Tampilkan Ulang Tirai Cover
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div
+    id="lightboxModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Pratinjau Foto Galeri"
+    inert
+    aria-hidden="true"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 backdrop-blur-2xl"
+    style="
+      padding-top: max(1rem, env(safe-area-inset-top));
+      padding-right: max(1rem, env(safe-area-inset-right));
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      padding-left: max(1rem, env(safe-area-inset-left));
+    "
+  >
+    <button
+      id="lightboxCloseBtn"
+      type="button"
+      aria-label="Tutup Lightbox"
+      class="absolute z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"
+      style="top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right));"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+
+    <button
+      id="lightboxPrevBtn"
+      type="button"
+      aria-label="Foto Sebelumnya"
+      class="absolute left-3 sm:left-6 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+
+    <div id="lightboxSwipeArea" class="max-w-3xl w-full flex flex-col items-center text-center px-2">
+      <div class="w-full max-h-[72dvh] rounded-3xl overflow-hidden bg-zinc-900 border border-white/15 shadow-2xl flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="Foto Galeri" class="max-h-[72dvh] w-auto object-contain select-none" />
+      </div>
+      <div class="mt-4 text-white">
+        <p id="lightboxCaption" class="text-base sm:text-lg font-semibold tracking-tight"></p>
+        <p id="lightboxCounter" class="text-xs text-white/65 mt-1 tabular-nums">1 / 6</p>
+      </div>
+    </div>
+
+    <button
+      id="lightboxNextBtn"
+      type="button"
+      aria-label="Foto Berikutnya"
+      class="absolute right-3 sm:right-6 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- iOS Dynamic Island Toast -->
+  <div
+    id="iosToast"
+    role="status"
+    aria-live="polite"
+    class="fixed left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#1B1714]/95 text-white text-xs sm:text-sm font-medium border border-wedding-champagneLight/30 shadow-2xl backdrop-blur-xl flex items-center gap-2.5 opacity-0 -translate-y-3 pointer-events-none transition-all duration-300 max-w-[calc(100vw-2rem)]"
+    style="top: max(4rem, calc(env(safe-area-inset-top) + 3.5rem));"
+  >
+    <span class="w-2 h-2 rounded-full bg-wedding-champagneLight shrink-0"></span>
+    <span id="iosToastMessage" class="truncate">Berhasil disalin</span>
+  </div>
+
+  <audio id="backgroundMusic" src="backsoundkulcapipiano/fget.io_1798536752894.mp3" loop preload="none"></audio>
+
+  <!-- =====================================================================
+       CENTRALIZED CONFIG & DUAL-BUFFER PREWEDDING REEL ENGINE
+  ====================================================================== -->
+  <script>
+    const INVITATION_CONFIG = {
+      coupleShort: "Dedy & Enninta",
+      initials: { groom: "D", bride: "E" },
+      groom: {
+        role: "Mempelai Pria",
+        fullName: "Dedy Hizkia Barus",
+        initial: "D",
+        parents: "",
+        city: "Bandung",
+        instagram: "@rakapratama",
+        instagramUrl: "https://instagram.com",
+        photoUrl: "fotos/dedy.png"
+      },
+      bride: {
+        role: "Mempelai Wanita",
+        fullName: "Enninta br Ginting Munthe,S.K.M",
+        initial: "E",
+        parents: "",
+        city: "Bandung",
+        instagram: "@nadyalarasati",
+        instagramUrl: "https://instagram.com",
+        photoUrl: "fotos/eninta.jpg"
+      },
+      dateDisplay: "Selasa, 12 Januari 2027",
+      akadDateDisplay: "Senin, 11 Januari 2027",
+      dateShort: "12 Jan 2027",
+      targetISO: "2027-01-12T09:00:00+07:00",
+      endISO: "2027-01-12T21:30:00+07:00",
+      venue: {
+        name: "Losd Desa Sukamaju",
+        address: "Desa Sukamaju, Tigapanah,Kab.Karo",
+        mapsUrl: "https://maps.app.goo.gl/S11sZAaFqeELfTum9"
+      },
+      sessions: {
+        akadTime: "10.00 sampai selesai",
+        resepsiTime: "08.00-Selesai"
+      },
+      // Palet Dress Code diselaraskan langsung dengan footage prewedding asli
+      dressCode: [
+        { name: "Obsidian", hex: "#18181A" },
+        { name: "Terracotta", hex: "#B87D62" },
+        { name: "Ivory Pearl", hex: "#F8F5F0" },
+        { name: "Champagne", hex: "#C8A86B" }
+      ],
+      bankAccounts: [
+        { bank: "Bank Central Asia (BCA)", short: "BCA", number: "8740592104", display: "8740 5921 04", holder: "Raka Pratama", chip: "gold" },
+        { bank: "Bank Mandiri", short: "Mandiri", number: "1240009871234", display: "1240 0098 7123 4", holder: "Nadya Larasati", chip: "silver" }
+      ],
+      defaultGuest: "Tamu Undangan",
+      // URUTAN KLIP PREWEDDING HASIL SELEKSI
+      // Saat upload ke server/hosting, simpan file .mp4 di folder videos/ sesuai nama di bawah
+      videoScenes: [
+        {
+          id: "01",
+          name: "01. Curtain Reveal",
+          sourceHint: "MVI_4730.MP4 (ambil detik 00:02–00:05)",
+          caption: "“Awal pertemuan di balik tirai waktu”",
+          mp4Url: "videos/Prewedding-Website-Intro-Stabilized.mp4",
+          imageUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80",
+          durationMs: 6500,
+          palette: ["#3A261E", "#B87D62", "#E5C687", "rgba(255, 224, 185, 0.42)"]
+        },
+        {
+          id: "02",
+          name: "02. Pillars & Bouquet",
+          sourceHint: "MVI_4751.MP4 (full 00:00–00:03)",
+          caption: "“Di antara pilar klasik dan janji yang tenang”",
+          mp4Url: "videos/Prewedding-Website-Intro-Stabilized-Optimized.mp4",
+          imageUrl: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80",
+          durationMs: 6000,
+          palette: ["#2E2924", "#8D806F", "#F2ECE1", "rgba(248, 240, 224, 0.4)"]
+        },
+        
+      ],
+      loveStoryChapters: [
+        {
+          number: "Chapter 01",
+          title: "Pertemuan yang Tak Terduga",
+          narrative: "Semua berawal dari sebuah hari yang tampak biasa saja, tanpa rencana dan tanpa ekspektasi apa pun. Di tengah riuh rutinitas, semesta mempertemukan langkah kami lewat sapaan singkat yang sederhana. Tidak ada kembang api saat itu, hanya rasa nyaman yang diam-diam tertinggal setelah percakapan pertama berakhir—sebuah pertanda kecil bahwa pertemuan itu bukanlah kebetulan semata.",
+          icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>`
+        },
+        {
+          number: "Chapter 02",
+          title: "Percakapan yang Menjadi Rumah",
+          narrative: "Dari sekadar saling menyapa, obrolan kami perlahan tumbuh menjadi ruang paling jujur untuk pulang. Cerita tentang hari-hari yang melelahkan, mimpi-mimpi yang belum terucap, hingga tawa atas hal-hal remeh membuat jarak di antara kami memudar. Di titik ini kami menyadari, kebersamaan bukan lagi soal mencari kesempurnaan, melainkan menemukan seseorang yang membuat hari biasa terasa selalu cukup.",
+          icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>`
+        },
+        {
+          number: "Chapter 03",
+          title: "Bertumbuh dalam Satu Arah",
+          narrative: "Perjalanan tidak selalu berjalan di jalan yang mulus. Ada musim ketika kesibukan menguji waktu, dan perbedaan cara pandang menguji kesabaran. Namun, setiap langkah yang terasa berat justru mengajarkan kami arti mendengarkan tanpa menghakimi dan bertahan tanpa saling melepaskan. Kami belajar bahwa mencintai adalah keputusan sadar untuk terus memilih orang yang sama, berulang kali, setiap hari.",
+          icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-3.5 0-6 2.5-6 6 0 2.8 2 5 6 5m0-11c3.5 0 6 2.5 6 6 0 2.8-2 5-6 5"/></svg>`
+        },
+        {
+          number: "Chapter 04",
+          title: "Satu Pertanyaan, Satu Keyakinan",
+          narrative: "Setelah melewati berbagai musim bersama, keraguan perlahan berganti menjadi kepastian yang tenang. Dengan restu kedua orang tua dan doa dari orang-orang terdekat, sebuah pertanyaan sederhana pun terucap—dan dijawab dengan keyakinan penuh. Momen itu menjadi penanda bahwa kisah yang selama ini kami rangkai berdua siap melangkah menuju ikatan yang lebih sakral.",
+          icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="9.5" cy="13.5" r="4.5"/><circle cx="14.5" cy="11.5" r="4.5"/></svg>`
+        },
+        {
+          number: "Chapter 05",
+          title: "Awal Babak Selamanya",
+          narrative: "Kini, seluruh jejak langkah, tawa, dan doa membawa kami ke titik ini: hari ketika dua hati resmi dipersatukan dalam janji pernikahan. Bukan sebagai garis akhir dari sebuah pencarian, melainkan halaman pertama dari perjalanan seumur hidup yang akan kami tulis bersama. Dengan penuh syukur, kami menantikan kehadiran Anda untuk menjadi saksi dari awal babak baru dalam hidup kami.",
+          icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>`
+        }
+      ],
+      gallery: [
+        { src: "galerifoto/aaa.jpg", caption: "Dedy & Enninta — Satu Janji" },
+        { src: "galerifoto/adsaa.jpg", caption: "Tawa yang Menemukan Rumah" },
+        { src: "galerifoto/asada.jpg", caption: "Candaan di Antara Cahaya" },
+        { src: "galerifoto/a.jpg", caption: "Momen dalam Balutan Adat" },
+        { src: "galerifoto/c.jpg", caption: "Bersanding dalam Kehangatan" },
+        { src: "galerifoto/frame_002.jpg", caption: "Bersandar, Tanpa Beban" },
+        { src: "galerifoto/d.jpg", caption: "Detail yang Bermakna" },
+        { src: "galerifoto/ww.jpg", caption: "Warisan Adat, Cerita Kita" },
+        { src: "galerifoto/IMG_4747-web.jpg", caption: "Genggaman yang Menenangkan" },
+        { src: "galerifoto/frame_001.jpg", caption: "Langit sebagai Saksi" },
+        { src: "galerifoto/frame_001-2.jpg", caption: "Senyum Bersama, Cerita Baru" }
+      ],
+      defaultWishes: [],
+      rsvpEndpoint: "",
+      whatsappNumber: ""
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const C = INVITATION_CONFIG;
+      const STORAGE_KEY = "raka_nadya_rsvp_wishes_v4";
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* -------------------------------------------------------------------
+         A. HYDRATION DARI INVITATION_CONFIG
+      ------------------------------------------------------------------- */
+      document.getElementById("mobileMonogram").textContent = `${C.initials.groom} & ${C.initials.bride}`;
+      const coupleParts = C.coupleShort.split("&").map((s) => s.trim());
+      if (coupleParts.length === 2) {
+        const coupleMarkup = `${coupleParts[0]} <span class="font-serif italic font-normal text-wedding-terracotta dark:text-apple-champagneLight">&amp;</span> ${coupleParts[1]}`;
+        ["coverCoupleName", "heroCoupleName", "footerCoupleName"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = coupleMarkup;
+        });
+      }
+      document.getElementById("coverVenueLine").textContent = C.venue.name;
+      document.getElementById("venueAddressText").textContent = C.venue.address;
+      document.getElementById("akadTimeText").textContent = C.sessions.akadTime;
+      document.getElementById("resepsiTimeText").textContent = C.sessions.resepsiTime;
+      document.getElementById("heroMapsLink").href = C.venue.mapsUrl;
+      document.getElementById("venueMapsLink").href = C.venue.mapsUrl;
+      document.querySelectorAll("[data-date-display]").forEach((el) => {
+        el.textContent = el.closest("[data-session=\"akad\"]") ? C.akadDateDisplay : C.dateDisplay;
+      });
+      document.querySelectorAll("[data-session-time=\"akad\"]").forEach((el) => (el.textContent = C.sessions.akadTime));
+      document.querySelectorAll("[data-session-time=\"resepsi\"]").forEach((el) => (el.textContent = C.sessions.resepsiTime));
+      document.querySelectorAll("[data-venue-name]").forEach((el) => (el.textContent = C.venue.name));
+
+      const calUrl = new URL("https://calendar.google.com/calendar/render");
+      calUrl.searchParams.set("action", "TEMPLATE");
+      calUrl.searchParams.set("text", `Pernikahan ${C.coupleShort}`);
+      calUrl.searchParams.set("dates", "20270112T020000Z/20270112T143000Z");
+      calUrl.searchParams.set("location", `${C.venue.name}, ${C.venue.address}`);
+      calUrl.searchParams.set("details", `Akad (${C.sessions.akadTime}) & Resepsi (${C.sessions.resepsiTime})`);
+      document.getElementById("googleCalendarLink").href = calUrl.toString();
+
+      document.getElementById("dressCodeContainer").innerHTML = C.dressCode
+        .map(
+          (sw) => `
+          <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-wedding-cream dark:bg-[#211E1B] border border-wedding-champagne/18 dark:border-white/[0.1]">
+            <span class="w-4 h-4 rounded-full ring-1 ring-black/20 dark:ring-white/25 shrink-0" style="background:${sw.hex};"></span>
+            <span class="text-xs font-medium">${sw.name}</span>
+          </div>`
+        )
+        .join("");
+
+      document.getElementById("coupleCardsContainer").innerHTML = [C.groom, C.bride]
+        .map(
+          (person) => `
+          <article class="bento-card bento-card-hover p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-4 mb-5">
+                <div class="w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-br from-[#2B241E] to-[#171412] text-white flex items-center justify-center shrink-0 ring-1 ring-wedding-champagne/35 relative">
+                  <span class="font-serif italic text-2xl text-apple-champagneLight select-none">${person.initial}</span>
+                  <img src="${person.photoUrl}" alt="${person.fullName}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
+                </div>
+                <div class="min-w-0">
+                  <span class="apple-eyebrow text-apple-blue dark:text-apple-champagneLight">${person.role}</span>
+                  <h4 class="text-xl font-bold tracking-tight mt-0.5 break-words">${person.fullName}</h4>
+                </div>
+              </div>
+              <p class="text-sm text-apple-lightSub dark:text-apple-darkSub leading-relaxed">
+                
+                <strong class="font-semibold text-apple-lightText dark:text-white">${person.parents}</strong>
+              </p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-wedding-champagne/15 dark:border-white/[0.08] flex items-center justify-between gap-2">
+              <span class="text-xs text-apple-lightMuted dark:text-apple-darkSub">${person.city}</span>
+              <a href="${person.instagramUrl}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3.5 -mr-2 rounded-full inline-flex items-center gap-1.5 text-xs font-semibold text-apple-blue dark:text-apple-champagneLight hover:bg-wedding-champagne/15 transition">
+                <span>${person.instagram}</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </article>`
+        )
+        .join("");
+
+      document.getElementById("bankCardsContainer").innerHTML = C.bankAccounts
+        .map(
+          (acc) => `
+          <div class="apple-wallet-card rounded-[26px] p-6 text-white flex flex-col justify-between min-h-[200px] relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold tracking-wider uppercase text-white/80">${acc.bank}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <svg class="w-4 h-4 text-white/55" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" d="M8.5 14.5a3.5 3.5 0 000-5M11.5 17a7 7 0 000-10M14.5 19.5a10.5 10.5 0 000-15"/>
+                </svg>
+                <div class="w-10 h-7 rounded-md border border-white/30 flex items-center justify-center ${acc.chip === "gold" ? "bg-gradient-to-tr from-amber-400/90 to-yellow-100/95" : "bg-gradient-to-tr from-slate-300/90 to-white/95"}">
+                  <div class="w-5 h-3.5 border border-black/25 rounded-[2px]"></div>
+                </div>
+              </div>
+            </div>
+            <div class="my-4">
+              <p class="text-xl sm:text-2xl font-mono font-semibold tracking-wider tabular-nums">${acc.display}</p>
+              <p class="text-xs text-white/75 mt-1">a.n. ${acc.holder}</p>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="button"
+                data-copy-rek="${acc.number}"
+                data-bank-name="${acc.short}"
+                class="copy-rek-btn min-h-[44px] px-4 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold text-white backdrop-blur-md transition inline-flex items-center gap-2"
+              >
+                <svg class="w-3.5 h-3.5 copy-icon-default" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                <svg class="w-3.5 h-3.5 copy-icon-check hidden text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span class="copy-btn-label">Salin Nomor Rekening</span>
+              </button>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      /* -------------------------------------------------------------------
+         B. TOAST & CLIPBOARD
+      ------------------------------------------------------------------- */
+      const iosToast = document.getElementById("iosToast");
+      const iosToastMessage = document.getElementById("iosToastMessage");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        iosToastMessage.textContent = msg;
+        iosToast.classList.remove("opacity-0", "-translate-y-3", "pointer-events-none");
+        iosToast.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          iosToast.classList.add("opacity-0", "-translate-y-3", "pointer-events-none");
+          iosToast.classList.remove("opacity-100", "translate-y-0");
+        }, 2800);
+      }
+
+      async function copyText(text, successMsg, triggerBtn = null) {
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { await navigator.clipboard.writeText(text); copied = true; } catch (_) {}
+        }
+        if (!copied) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            copied = document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (_) {}
+        }
+        if (copied) {
+          showToast(successMsg);
+          if (triggerBtn) {
+            const defIcon = triggerBtn.querySelector(".copy-icon-default");
+            const chkIcon = triggerBtn.querySelector(".copy-icon-check");
+            const lbl = triggerBtn.querySelector(".copy-btn-label");
+            const prevText = lbl ? lbl.textContent : "";
+            if (defIcon) defIcon.classList.add("hidden");
+            if (chkIcon) chkIcon.classList.remove("hidden");
+            if (lbl) lbl.textContent = "Tersalin ✓";
+            setTimeout(() => {
+              if (defIcon) defIcon.classList.remove("hidden");
+              if (chkIcon) chkIcon.classList.add("hidden");
+              if (lbl) lbl.textContent = prevText;
+            }, 2000);
+          }
+        } else {
+          showToast("Gagal menyalin otomatis");
+        }
+      }
+
+      document.getElementById("copyAddressBtn").addEventListener("click", (e) => {
+        copyText(C.venue.address, "Alamat lokasi berhasil disalin", e.currentTarget);
+      });
+      document.querySelectorAll(".copy-rek-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          copyText(btn.getAttribute("data-copy-rek"), `Nomor rekening ${btn.getAttribute("data-bank-name")} disalin`, btn);
+        });
+      });
+
+      document.querySelectorAll('[data-action="share-invite"]').forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const shareData = {
+            title: `Undangan Pernikahan ${C.coupleShort}`,
+            text: `Dengan penuh kebahagiaan, kami mengundang Anda ke pernikahan ${C.coupleShort} (${C.dateDisplay}).`,
+            url: window.location.href
+          };
+          if (navigator.share) {
+            try { await navigator.share(shareData); return; } catch (err) {
+              if (err && err.name === "AbortError") return;
+            }
+          }
+          copyText(window.location.href, "Tautan undangan disalin");
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         C. COVER LOCK SCREEN + SILK CURTAIN PARTING REVEAL
+      ------------------------------------------------------------------- */
+      const coverOverlay = document.getElementById("coverOverlay");
+      const curtainLeft = document.getElementById("curtainLeft");
+      const curtainRight = document.getElementById("curtainRight");
+      const openInvitationBtn = document.getElementById("openInvitationBtn");
+      const toggleEditGuestBtn = document.getElementById("toggleEditGuestBtn");
+      const guestEditWrap = document.getElementById("guestEditWrap");
+      const guestNameInput = document.getElementById("guestNameInput");
+      const guestDisplayCover = document.getElementById("guestDisplayCover");
+      const guestDisplayHero = document.getElementById("guestDisplayHero");
+      const rsvpNameInput = document.getElementById("rsvpName");
+      const lockScreenClock = document.getElementById("lockScreenClock");
+      const lockScreenDate = document.getElementById("lockScreenDate");
+
+      let isCoverVisible = true;
+
+      function updateLockClock() {
+        const now = new Date();
+        lockScreenClock.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        const daysId = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+        const monthsId = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        lockScreenDate.textContent = `${daysId[now.getDay()]}, ${now.getDate()} ${monthsId[now.getMonth()]} ${now.getFullYear()}`;
+      }
+      updateLockClock();
+      setInterval(updateLockClock, 15000);
+
+      function updateGuestName(raw) {
+        const clean = raw.trim() || C.defaultGuest;
+        guestDisplayCover.textContent = clean;
+        guestDisplayHero.textContent = clean;
+        if (clean !== C.defaultGuest) rsvpNameInput.value = clean.replace(/\s*&\s*Partner$/i, "");
+      }
+
+      const guestFromUrl = new URLSearchParams(window.location.search).get("to");
+      if (guestFromUrl && guestFromUrl.trim()) {
+        guestNameInput.value = guestFromUrl.trim();
+        updateGuestName(guestFromUrl.trim());
+      }
+
+      function toggleGuestEditor() {
+        const willShow = guestEditWrap.classList.contains("hidden");
+        guestEditWrap.classList.toggle("hidden", !willShow);
+        if (willShow) { guestNameInput.focus(); guestNameInput.select(); }
+      }
+      toggleEditGuestBtn.addEventListener("click", toggleGuestEditor);
+      guestDisplayCover.addEventListener("click", toggleGuestEditor);
+      guestNameInput.addEventListener("input", (e) => updateGuestName(e.target.value));
+
+      function dismissCover() {
+        isCoverVisible = false;
+        startAmbientMusic();
+        if (!reducedMotion) {
+          // Efek Tirai Terakota membuka (terinspirasi MVI_4730.MP4)
+          curtainLeft.classList.remove("is-parting-left");
+          curtainRight.classList.remove("is-parting-right");
+          curtainLeft.classList.add("is-closed");
+          curtainRight.classList.add("is-closed");
+          setTimeout(() => {
+            coverOverlay.classList.add("cover-hidden");
+            coverOverlay.setAttribute("inert", "");
+            coverOverlay.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("cover-locked");
+            curtainLeft.classList.remove("is-closed");
+            curtainRight.classList.remove("is-closed");
+            curtainLeft.classList.add("is-parting-left");
+            curtainRight.classList.add("is-parting-right");
+          }, 320);
+        } else {
+          coverOverlay.classList.add("cover-hidden");
+          coverOverlay.setAttribute("inert", "");
+          coverOverlay.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("cover-locked");
+        }
+      }
+
+      function replayCover() {
+        isCoverVisible = true;
+        coverOverlay.classList.remove("cover-hidden");
+        coverOverlay.removeAttribute("inert");
+        coverOverlay.removeAttribute("aria-hidden");
+        document.body.classList.add("cover-locked");
+        closeAllPopovers();
+        ensureCinemaLoop();
+      }
+
+      openInvitationBtn.addEventListener("click", dismissCover);
+      document.querySelectorAll('[data-action="replay-cover"]').forEach((btn) => btn.addEventListener("click", replayCover));
+
+      /* -------------------------------------------------------------------
+         D. DUAL-BUFFER PREWEDDING REEL & TRANSITION ENGINE
+      ------------------------------------------------------------------- */
+      const slots = {
+        cover: { a: document.getElementById("coverVidA"), b: document.getElementById("coverVidB"), canvas: document.getElementById("coverCinemaCanvas"), bloom: document.getElementById("coverBloomFlash") },
+        hero: { a: document.getElementById("heroVidA"), b: document.getElementById("heroVidB"), canvas: document.getElementById("heroCinemaCanvas"), bloom: null },
+        reel: { a: document.getElementById("reelVidA"), b: document.getElementById("reelVidB"), canvas: document.getElementById("reelFallbackCanvas"), bloom: document.getElementById("reelBloomFlash") }
+      };
+
+      let playlist = C.videoScenes.map((s) => ({ ...s }));
+      let currentSceneIdx = 0;
+      let activeBuffer = "a";
+      let isVideoPlaying = !reducedMotion;
+      let playbackRate = 0.65;
+      let transitionStyle = "crossfade";
+      let colorGrade = "grade-ivory";
+      let isStabilizeCrop = true;
+      let isUsingCustomFiles = false;
+      let isTabVisible = !document.hidden;
+      let isHeroInView = true;
+      let rafId = null;
+      let sceneStartedAt = performance.now();
+      let slideTimer = null;
+      const animStart = performance.now();
+
+      const sceneImageCache = new Map();
+      function getCachedImage(url) {
+        if (!sceneImageCache.has(url)) {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.src = url;
+          img.addEventListener("load", drawAllCanvasesOnce);
+          sceneImageCache.set(url, img);
+        }
+        return sceneImageCache.get(url);
+      }
+      playlist.forEach((s) => getCachedImage(s.imageUrl));
+
+      const bokehParticles = Array.from({ length: 16 }, (_, i) => ({
+        x: ((i * 37) % 100) / 100,
+        y: ((i * 53) % 100) / 100,
+        r: 18 + (i % 4) * 14,
+        sx: (i % 2 === 0 ? 1 : -1) * (0.005 + (i % 3) * 0.003),
+        sy: -(0.007 + (i % 4) * 0.003),
+        phase: i * 0.9
+      }));
+
+      function sizeCanvas(canvas) {
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.innerWidth <= 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.max(280, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(180, Math.floor(rect.height * dpr));
+      }
+
+      function handleResize() {
+        sizeCanvas(slots.cover.canvas);
+        sizeCanvas(slots.hero.canvas);
+        sizeCanvas(slots.reel.canvas);
+        drawAllCanvasesOnce();
+      }
+      window.addEventListener("resize", handleResize, { passive: true });
+      handleResize();
+
+      function drawCanvasFrame(canvas, elapsed, scene) {
+        if (!canvas || !scene) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const w = canvas.width;
+        const h = canvas.height;
+        const pal = scene.palette || ["#2B2118", "#9D7A3F", "#EAD9B7", "rgba(255,232,184,0.4)"];
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, pal[0]);
+        grad.addColorStop(0.55, pal[1]);
+        grad.addColorStop(1, pal[2]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        const img = getCachedImage(scene.imageUrl);
+        if (img && img.complete && img.naturalWidth > 0) {
+          const driftSpeed = playbackRate * 0.25;
+          const zoom = isStabilizeCrop ? 1.07 + Math.sin(elapsed * driftSpeed) * 0.035 : 1.02;
+          const panX = isStabilizeCrop ? Math.cos(elapsed * driftSpeed * 0.8) * (w * 0.018) : 0;
+          const panY = isStabilizeCrop ? Math.sin(elapsed * driftSpeed * 0.65) * (h * 0.012) : 0;
+          const imgRatio = img.naturalWidth / img.naturalHeight;
+          const cRatio = w / h;
+          let drawW = w * zoom;
+          let drawH = h * zoom;
+          if (imgRatio > cRatio) drawW = drawH * imgRatio;
+          else drawH = drawW / imgRatio;
+          ctx.save();
+          ctx.globalAlpha = 0.72;
+          ctx.drawImage(img, (w - drawW) / 2 + panX, (h - drawH) / 2 + panY, drawW, drawH);
+          ctx.restore();
+        }
+
+        const lx = w * (0.2 + 0.6 * (0.5 + 0.5 * Math.sin(elapsed * 0.28)));
+        const ly = h * (0.22 + 0.28 * (0.5 + 0.5 * Math.cos(elapsed * 0.22)));
+        const lGrad = ctx.createRadialGradient(lx, ly, 8, lx, ly, Math.max(w, h) * 0.55);
+        lGrad.addColorStop(0, pal[3]);
+        lGrad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = lGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        if (!reducedMotion) {
+          bokehParticles.forEach((p) => {
+            const px = ((((p.x + elapsed * p.sx) % 1) + 1) % 1) * w;
+            const py = ((((p.y + elapsed * p.sy) % 1) + 1) % 1) * h;
+            const pulse = 0.4 + 0.45 * Math.sin(elapsed * 1.1 + p.phase);
+            const bGrad = ctx.createRadialGradient(px, py, 1, px, py, p.r);
+            bGrad.addColorStop(0, `rgba(255,244,218,${0.26 * pulse})`);
+            bGrad.addColorStop(1, "rgba(255,244,218,0)");
+            ctx.fillStyle = bGrad;
+            ctx.beginPath();
+            ctx.arc(px, py, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+      }
+
+      function drawAllCanvasesOnce() {
+        const elapsed = (performance.now() - animStart) * 0.001;
+        const sc = playlist[currentSceneIdx];
+        drawCanvasFrame(slots.cover.canvas, elapsed, sc);
+        drawCanvasFrame(slots.hero.canvas, elapsed, sc);
+        drawCanvasFrame(slots.reel.canvas, elapsed, sc);
+      }
+
+      const reelProgressFill = document.getElementById("reelProgressFill");
+      function cinemaTick(now) {
+        rafId = null;
+        if (!isVideoPlaying || !isTabVisible) return;
+        const elapsed = (now - animStart) * 0.001;
+        const sc = playlist[currentSceneIdx] || playlist[0];
+
+        if (!sc.mp4Url) {
+          if (isCoverVisible) drawCanvasFrame(slots.cover.canvas, elapsed, sc);
+          if (isHeroInView) drawCanvasFrame(slots.hero.canvas, elapsed, sc);
+          drawCanvasFrame(slots.reel.canvas, elapsed, sc);
+        }
+
+        const dur = sc.mp4Url && slots.reel[activeBuffer].duration
+          ? (slots.reel[activeBuffer].duration * 1000) / Math.max(0.25, playbackRate)
+          : sc.durationMs || 6500;
+        const pct = Math.min(1, (now - sceneStartedAt) / Math.max(1500, dur));
+        reelProgressFill.style.transform = `scaleX(${pct})`;
+
+        rafId = requestAnimationFrame(cinemaTick);
+      }
+
+      function ensureCinemaLoop() {
+        if (rafId === null && isVideoPlaying && isTabVisible) {
+          rafId = requestAnimationFrame(cinemaTick);
+        }
+      }
+
+      function applyVisualModifiersToAllVideos() {
+        const gradeClasses = ["grade-ivory", "grade-golden", "grade-terracotta", "grade-bw", "grade-original"];
+        Object.values(slots).forEach((s) => {
+          [s.a, s.b].forEach((vid) => {
+            gradeClasses.forEach((g) => vid.classList.remove(g));
+            vid.classList.add(colorGrade);
+            vid.classList.toggle("video-stabilized", isStabilizeCrop);
+            vid.classList.toggle("video-unscaled", !isStabilizeCrop);
+            vid.playbackRate = playbackRate;
+          });
+        });
+      }
+
+      function triggerBloom(slotObj) {
+        if (!slotObj || !slotObj.bloom) return;
+        slotObj.bloom.classList.add("is-flashing");
+        setTimeout(() => slotObj.bloom.classList.remove("is-flashing"), 420);
+      }
+
+      function updateReelLabels() {
+        const sc = playlist[currentSceneIdx] || playlist[0];
+        document.getElementById("reelSceneBadge").textContent = sc.name;
+        document.getElementById("reelCaptionTitle").textContent = sc.caption;
+        document.getElementById("reelCaptionSub").textContent = `${sc.sourceHint} · Slow-Mo ${playbackRate.toFixed(2)}x`;
+        document.getElementById("reelSourceStatus").textContent = sc.mp4Url ? "Video MP4 Aktif" : "Preview Mode";
+        document.getElementById("heroLiveLabel").textContent = !isVideoPlaying ? "Dijeda" : sc.mp4Url ? "Prewedding MP4" : "Timeless Reel";
+        renderSceneButtons();
+        renderReelPills();
+      }
+
+      function scheduleNextAdvance() {
+        clearTimeout(slideTimer);
+        if (!isVideoPlaying || playlist.length <= 1) return;
+        const sc = playlist[currentSceneIdx];
+        const waitMs = sc.mp4Url ? 12000 : sc.durationMs || 6500;
+        slideTimer = setTimeout(() => {
+          if (!sc.mp4Url) transitionToScene((currentSceneIdx + 1) % playlist.length);
+        }, waitMs);
+      }
+
+      function transitionToScene(targetIdx) {
+        currentSceneIdx = (targetIdx + playlist.length) % playlist.length;
+        const sc = playlist[currentSceneIdx];
+        const nextBuffer = activeBuffer === "a" ? "b" : "a";
+        sceneStartedAt = performance.now();
+
+        if (transitionStyle === "bloom") {
+          triggerBloom(slots.reel);
+          triggerBloom(slots.cover);
+        }
+
+        Object.values(slots).forEach((s) => {
+          const prevVid = s[activeBuffer];
+          const nextVid = s[nextBuffer];
+
+          if (sc.mp4Url) {
+            nextVid.src = sc.mp4Url;
+            nextVid.playbackRate = playbackRate;
+            nextVid.loop = false;
+            nextVid.load();
+
+            // Siapkan kelas transisi sesuai pilihan user
+            nextVid.classList.remove("trans-slide-enter", "trans-curtain-hidden", "trans-curtain-open", "is-active");
+            if (transitionStyle === "slide") nextVid.classList.add("trans-slide-enter");
+            if (transitionStyle === "curtain") nextVid.classList.add("trans-curtain-hidden");
+
+            const startPlay = () => {
+              if (!isVideoPlaying) return;
+              nextVid.playbackRate = playbackRate;
+              nextVid.play().catch(() => {});
+              requestAnimationFrame(() => {
+                nextVid.classList.remove("trans-slide-enter", "trans-curtain-hidden");
+                if (transitionStyle === "curtain") nextVid.classList.add("trans-curtain-open");
+                nextVid.classList.add("is-active");
+                prevVid.classList.remove("is-active");
+                setTimeout(() => {
+                  if (prevVid !== s[activeBuffer]) prevVid.pause();
+                }, 1200);
+              });
+            };
+            nextVid.addEventListener("canplay", startPlay, { once: true });
+          } else {
+            nextVid.classList.remove("is-active");
+            prevVid.classList.remove("is-active");
+            prevVid.pause();
+            nextVid.removeAttribute("src");
+          }
+        });
+
+        activeBuffer = nextBuffer;
+        updateReelLabels();
+        drawAllCanvasesOnce();
+        ensureCinemaLoop();
+        scheduleNextAdvance();
+      }
+
+      // Auto-advance ketika video asli selesai diputar
+      slots.reel.a.addEventListener("ended", () => {
+        if (activeBuffer === "a" && isVideoPlaying) transitionToScene(currentSceneIdx + 1);
+      });
+      slots.reel.b.addEventListener("ended", () => {
+        if (activeBuffer === "b" && isVideoPlaying) transitionToScene(currentSceneIdx + 1);
+      });
+
+      function renderSceneButtons() {
+        const container = document.getElementById("sceneButtonsContainer");
+        container.innerHTML = playlist
+          .map(
+            (sc, idx) => `
+            <button type="button" data-video-scene="${idx}" class="w-full min-h-[38px] px-3 rounded-xl text-xs text-left flex items-center justify-between transition ${
+              idx === currentSceneIdx
+                ? "bg-wedding-obsidian dark:bg-apple-champagne text-[#FAF6F0] dark:text-apple-goldText font-semibold"
+                : "hover:bg-wedding-cream dark:hover:bg-white/10 text-apple-lightSub dark:text-white/80 font-medium"
+            }">
+              <span class="truncate pr-2">${sc.name}</span>
+              ${idx === currentSceneIdx ? "<span>&bull;</span>" : ""}
+            </button>`
+          )
+          .join("");
+        container.querySelectorAll("[data-video-scene]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            transitionToScene(parseInt(btn.getAttribute("data-video-scene"), 10));
+            showToast(`Adegan: ${playlist[currentSceneIdx].name}`);
+          });
+        });
+      }
+
+      function renderReelPills() {
+        const container = document.getElementById("reelClipPills");
+        container.innerHTML = playlist
+          .map(
+            (sc, idx) => `
+            <button type="button" data-reel-idx="${idx}" class="min-h-[36px] px-3.5 rounded-full text-xs whitespace-nowrap transition ${
+              idx === currentSceneIdx
+                ? "bg-wedding-obsidian dark:bg-apple-champagne text-[#FAF6F0] dark:text-apple-goldText font-semibold shadow-sm"
+                : "bg-wedding-cream dark:bg-[#211E1B] text-apple-lightSub dark:text-apple-darkSub hover:bg-wedding-champagne/20 font-medium"
+            }">
+              ${sc.name}
+            </button>`
+          )
+          .join("");
+        container.querySelectorAll("[data-reel-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => transitionToScene(parseInt(btn.getAttribute("data-reel-idx"), 10)));
+        });
+      }
+
+      function syncVideoUI() {
+        document.querySelectorAll(".video-icon-pause").forEach((el) => el.classList.toggle("hidden", !isVideoPlaying));
+        document.querySelectorAll(".video-icon-play").forEach((el) => el.classList.toggle("hidden", isVideoPlaying));
+        document.getElementById("popoverPlayLabel").textContent = isVideoPlaying ? "Jeda" : "Putar";
+        document.getElementById("coverVideoStatusText").textContent = isVideoPlaying ? "Slow-Mo Aktif" : "Dijeda";
+        document.getElementById("coverVideoIcon").innerHTML = isVideoPlaying
+          ? '<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+          : '<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>';
+        document.getElementById("heroLiveDot").classList.toggle("animate-pulse", isVideoPlaying);
+        document.getElementById("heroLiveDot").classList.toggle("bg-wedding-terracotta", isVideoPlaying);
+        document.getElementById("heroLiveDot").classList.toggle("bg-zinc-400", !isVideoPlaying);
+
+        Object.values(slots).forEach((s) => {
+          const vid = s[activeBuffer];
+          if (!vid.src) return;
+          vid.playbackRate = playbackRate;
+          if (isVideoPlaying) vid.play().catch(() => {});
+          else vid.pause();
+        });
+        if (isVideoPlaying) {
+          ensureCinemaLoop();
+          scheduleNextAdvance();
+        } else {
+          clearTimeout(slideTimer);
+        }
+        updateReelLabels();
+      }
+
+      function toggleVideo() {
+        isVideoPlaying = !isVideoPlaying;
+        syncVideoUI();
+        showToast(isVideoPlaying ? "Prewedding reel diputar" : "Prewedding reel dijeda");
+      }
+
+      document.getElementById("coverVideoToggleBtn").addEventListener("click", toggleVideo);
+      document.getElementById("heroVideoToggleBtn").addEventListener("click", toggleVideo);
+      document.getElementById("reelPlayPauseBtn").addEventListener("click", toggleVideo);
+      document.getElementById("reelPrevBtn").addEventListener("click", () => transitionToScene(currentSceneIdx - 1));
+      document.getElementById("reelNextBtn").addEventListener("click", () => transitionToScene(currentSceneIdx + 1));
+      document.querySelectorAll('[data-action="toggle-video"]').forEach((b) => b.addEventListener("click", toggleVideo));
+
+      // Upload Multi-Video ke Playlist Reel
+      function handleMultiUpload(files) {
+        if (!files || files.length === 0) return;
+        const sorted = Array.from(files).sort((a, b) => a.name.localeCompare(b.name));
+        const captions = [
+          "“Awal pertemuan di balik tirai waktu”",
+          "“Di antara pilar klasik dan janji yang tenang”",
+          "“Menemukan rumah dalam satu pelukan”",
+          "“Melangkah ringan menanti detik bahagia”",
+          "“Tawa hangat dalam balutan warisan”"
+        ];
+        playlist = sorted.map((file, i) => ({
+          id: String(i + 1).padStart(2, "0"),
+          name: `${String(i + 1).padStart(2, "0")}. ${file.name.replace(/\.[^/.]+$/, "")}`,
+          sourceHint: file.name,
+          caption: captions[i % captions.length],
+          mp4Url: URL.createObjectURL(file),
+          imageUrl: C.videoScenes[i % C.videoScenes.length].imageUrl,
+          durationMs: 7000,
+          palette: C.videoScenes[i % C.videoScenes.length].palette
+        }));
+        isUsingCustomFiles = true;
+        isVideoPlaying = true;
+        transitionToScene(0);
+        syncVideoUI();
+        closeAllPopovers();
+        showToast(`${playlist.length} video dimuat ke Prewedding Reel`);
+      }
+
+      document.getElementById("customVideoUpload").addEventListener("change", (e) => handleMultiUpload(e.target.files));
+      document.getElementById("reelMultiUpload").addEventListener("change", (e) => handleMultiUpload(e.target.files));
+
+      // Kontrol Transisi, Slow-Mo, Color Grade, dan Stabilizer Crop
+      document.getElementById("transitionSelect").addEventListener("change", (e) => {
+        transitionStyle = e.target.value;
+        showToast(`Transisi: ${e.target.options[e.target.selectedIndex].text}`);
+      });
+
+      document.getElementById("speedSelect").addEventListener("change", (e) => {
+        playbackRate = parseFloat(e.target.value) || 0.65;
+        applyVisualModifiersToAllVideos();
+        updateReelLabels();
+        showToast(`Kecepatan Slow-Mo: ${playbackRate.toFixed(2)}x`);
+      });
+
+      document.getElementById("gradeSelect").addEventListener("change", (e) => {
+        colorGrade = e.target.value;
+        applyVisualModifiersToAllVideos();
+        showToast(`Color Grade: ${e.target.options[e.target.selectedIndex].text}`);
+      });
+
+      document.getElementById("stabilizeToggleBtn").addEventListener("click", (e) => {
+        isStabilizeCrop = !isStabilizeCrop;
+        e.currentTarget.setAttribute("aria-pressed", String(isStabilizeCrop));
+        document.getElementById("stabilizeBadge").textContent = isStabilizeCrop ? "ON" : "OFF";
+        applyVisualModifiersToAllVideos();
+        showToast(isStabilizeCrop ? "Crop stabilisasi aktif" : "Crop stabilisasi nonaktif");
+      });
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          isHeroInView = entries[0].isIntersecting;
+          if (isHeroInView) ensureCinemaLoop();
+        }, { threshold: 0.02 }).observe(document.getElementById("beranda"));
+      }
+      document.addEventListener("visibilitychange", () => {
+        isTabVisible = !document.hidden;
+        if (isTabVisible) ensureCinemaLoop();
+      });
+
+      applyVisualModifiersToAllVideos();
+      updateReelLabels();
+      drawAllCanvasesOnce();
+      syncVideoUI();
+      // Muat adegan pertama dari file MP4 lokal saat undangan dibuka.
+      transitionToScene(0);
+
+      /* -------------------------------------------------------------------
+         E. POPOVERS (SUASANA & KALENDER)
+      ------------------------------------------------------------------- */
+      const sceneToggle = document.getElementById("scenePopoverToggle");
+      const scenePanel = document.getElementById("scenePopoverPanel");
+      const calToggle = document.getElementById("calendarMenuToggle");
+      const calPanel = document.getElementById("calendarMenuPanel");
+
+      function closeAllPopovers() {
+        scenePanel.classList.add("is-closed");
+        sceneToggle.setAttribute("aria-expanded", "false");
+        calPanel.classList.add("is-closed");
+        calToggle.setAttribute("aria-expanded", "false");
+      }
+
+      sceneToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = scenePanel.classList.contains("is-closed");
+        closeAllPopovers();
+        if (open) { scenePanel.classList.remove("is-closed"); sceneToggle.setAttribute("aria-expanded", "true"); }
+      });
+      calToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = calPanel.classList.contains("is-closed");
+        closeAllPopovers();
+        if (open) { calPanel.classList.remove("is-closed"); calToggle.setAttribute("aria-expanded", "true"); }
+      });
+      document.addEventListener("click", (e) => {
+        if (!scenePanel.contains(e.target) && !calPanel.contains(e.target)) closeAllPopovers();
+      });
+
+      /* -------------------------------------------------------------------
+         F. BACKGROUND AUDIO DARI FILE PENGGUNA
+      ------------------------------------------------------------------- */
+      let isMusicPlaying = false;
+      const backgroundAudio = document.getElementById("backgroundMusic");
+      const BACKGROUND_VOLUME = 0.16;
+
+      function syncMusicUI() {
+        document.querySelectorAll(".eq-visualizer").forEach((el) => el.classList.toggle("eq-playing", isMusicPlaying));
+        document.querySelectorAll('[data-action="toggle-music"]').forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(isMusicPlaying));
+          btn.setAttribute("title", isMusicPlaying ? "Jeda musik latar" : "Putar musik latar");
+        });
+      }
+
+      if (backgroundAudio) {
+        backgroundAudio.volume = BACKGROUND_VOLUME;
+        backgroundAudio.addEventListener("playing", () => { isMusicPlaying = true; syncMusicUI(); });
+        backgroundAudio.addEventListener("pause", () => { isMusicPlaying = false; syncMusicUI(); });
+        backgroundAudio.addEventListener("error", () => {
+          isMusicPlaying = false;
+          syncMusicUI();
+          showToast("File musik latar tidak dapat dimuat");
+        });
+      }
+
+      function startAmbientMusic() {
+        if (!backgroundAudio) return;
+        backgroundAudio.volume = BACKGROUND_VOLUME;
+        backgroundAudio.play().then(() => {
+          isMusicPlaying = true;
+          syncMusicUI();
+        }).catch(() => {
+          isMusicPlaying = false;
+          syncMusicUI();
+          showToast("Ketuk tombol musik untuk mulai memutar");
+        });
+      }
+
+      function stopAmbientMusic() {
+        isMusicPlaying = false;
+        if (backgroundAudio) backgroundAudio.pause();
+        syncMusicUI();
+      }
+
+      document.querySelectorAll('[data-action="toggle-music"]').forEach((btn) => {
+        btn.setAttribute("aria-pressed", "false");
+        btn.addEventListener("click", () => {
+          if (isMusicPlaying) { stopAmbientMusic(); showToast("Musik latar dijeda"); }
+          else { startAmbientMusic(); showToast("Memutar musik latar"); }
+        });
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && backgroundAudio && !backgroundAudio.paused) stopAmbientMusic();
+      });
+
+      /* -------------------------------------------------------------------
+         G. IVORY LIGHT / OBSIDIAN PRO DARK MODE
+      ------------------------------------------------------------------- */
+      const metaThemeColor = document.getElementById("metaThemeColor");
+      document.querySelectorAll('[data-action="toggle-theme"]').forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextDark = !document.documentElement.classList.contains("dark");
+          document.documentElement.classList.toggle("dark", nextDark);
+          metaThemeColor.setAttribute("content", nextDark ? "#0C0B0A" : "#F8F5F0");
+          document.querySelectorAll(".icon-sun").forEach((el) => el.classList.toggle("hidden", !nextDark));
+          document.querySelectorAll(".icon-moon").forEach((el) => el.classList.toggle("hidden", nextDark));
+          showToast(nextDark ? "Obsidian Dark Mode aktif" : "Ivory Light Mode aktif");
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         H. SCROLL PROGRESS BAR, SCROLL-SPY & REVEALS
+      ------------------------------------------------------------------- */
+      const progressBar = document.getElementById("scrollProgressBar");
+      let progressTicking = false;
+      window.addEventListener("scroll", () => {
+        if (progressTicking) return;
+        progressTicking = true;
+        requestAnimationFrame(() => {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / maxScroll))})`;
+          progressTicking = false;
+        });
+      }, { passive: true });
+
+      const navLinks = document.querySelectorAll("[data-nav-target]");
+      function setActiveNav(id) {
+        navLinks.forEach((link) => {
+          const active = link.getAttribute("data-nav-target") === id;
+          if (link.classList.contains("mobile-tab")) {
+            link.classList.toggle("bg-wedding-champagne/18", active);
+            link.classList.toggle("dark:bg-apple-champagne/20", active);
+            link.classList.toggle("text-apple-blue", active);
+            link.classList.toggle("dark:text-apple-champagneLight", active);
+            link.classList.toggle("font-semibold", active);
+          } else {
+            link.classList.toggle("bg-white/18", active);
+            link.classList.toggle("text-white", active);
+            link.classList.toggle("font-semibold", active);
+          }
+        });
+      }
+
+      const sectionIds = ["beranda", "film", "kisah", "mempelai", "acara", "galeri", "rsvp"];
+      if ("IntersectionObserver" in window) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) setActiveNav(e.target.id); });
+        }, { rootMargin: "-28% 0px -55% 0px" });
+        sectionIds.forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+        const revealNodes = document.querySelectorAll(".reveal-section");
+        if (!reducedMotion) {
+          document.documentElement.classList.add("js-reveal-ready");
+          const rev = new IntersectionObserver((entries, obs) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); }
+            });
+          }, { threshold: 0.06, rootMargin: "0px 0px -20px 0px" });
+          revealNodes.forEach((n) => rev.observe(n));
+          setTimeout(() => revealNodes.forEach((n) => n.classList.add("is-visible")), 1200);
+        }
+      }
+      setActiveNav("beranda");
+
+      /* -------------------------------------------------------------------
+         I. SMART COUNTDOWN
+      ------------------------------------------------------------------- */
+      const startMs = new Date(C.targetISO).getTime();
+      const endMs = new Date(C.endISO).getTime();
+      const cdDays = document.getElementById("cdDays"), cdHours = document.getElementById("cdHours");
+      const cdMins = document.getElementById("cdMins"), cdSecs = document.getElementById("cdSecs");
+      const countdownStatus = document.getElementById("countdownStatus");
+      let cdTimer = null;
+
+      function updateCountdown() {
+        const now = Date.now();
+        if (now >= startMs) {
+          cdDays.textContent = cdHours.textContent = cdMins.textContent = cdSecs.textContent = "00";
+          countdownStatus.textContent = now <= endMs
+            ? `Hari Bahagia Sedang Berlangsung · ${C.dateShort}`
+            : `Momen Bahagia Telah Berlangsung · ${C.dateShort}`;
+          if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+          return;
+        }
+        const diff = startMs - now;
+        cdDays.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        cdHours.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+        cdMins.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+        cdSecs.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+        countdownStatus.textContent = `${C.dateDisplay} · Pukul ${C.sessions.akadTime}`;
+      }
+      updateCountdown();
+      if (Date.now() < startMs) cdTimer = setInterval(updateCountdown, 1000);
+
+      /* -------------------------------------------------------------------
+         J. INTERACTIVE LOVE STORY
+      ------------------------------------------------------------------- */
+      let currentChapterIdx = 0;
+      const storyProgressContainer = document.getElementById("storyProgressContainer");
+      const chapterPillsContainer = document.getElementById("chapterPillsContainer");
+      const activeChapterContent = document.getElementById("activeChapterContent");
+      const chapterIconBox = document.getElementById("chapterIconBox");
+      const chapterNumberLabel = document.getElementById("chapterNumberLabel");
+      const chapterTitle = document.getElementById("chapterTitle");
+      const chapterNarrative = document.getElementById("chapterNarrative");
+      const chapterPageIndicator = document.getElementById("chapterPageIndicator");
+      const prevChapterBtn = document.getElementById("prevChapterBtn");
+      const nextChapterBtn = document.getElementById("nextChapterBtn");
+      const nextChapterLabel = document.getElementById("nextChapterLabel");
+
+      storyProgressContainer.innerHTML = C.loveStoryChapters
+        .map((ch, idx) => `<button type="button" data-story-step="${idx}" aria-label="${ch.number}" class="py-3 flex items-center cursor-pointer"><span class="story-bar-fill w-full h-1.5 rounded-full bg-wedding-champagne/20 dark:bg-white/15 transition-colors duration-300"></span></button>`)
+        .join("");
+      chapterPillsContainer.innerHTML = C.loveStoryChapters
+        .map((ch, idx) => `<button type="button" data-chapter-pill="${idx}" class="chapter-pill min-h-[40px] px-4 rounded-full text-xs whitespace-nowrap transition">${ch.number}</button>`)
+        .join("");
+
+      function renderChapter(idx) {
+        currentChapterIdx = Math.max(0, Math.min(C.loveStoryChapters.length - 1, idx));
+        const ch = C.loveStoryChapters[currentChapterIdx];
+        storyProgressContainer.querySelectorAll(".story-bar-fill").forEach((bar, i) => {
+          bar.classList.toggle("bg-wedding-champagne", i <= currentChapterIdx);
+          bar.classList.toggle("dark:bg-apple-champagne", i <= currentChapterIdx);
+          bar.classList.toggle("bg-wedding-champagne/20", i > currentChapterIdx);
+          bar.classList.toggle("dark:bg-white/15", i > currentChapterIdx);
+        });
+        chapterPillsContainer.querySelectorAll(".chapter-pill").forEach((pill, i) => {
+          const active = i === currentChapterIdx;
+          pill.classList.toggle("bg-wedding-obsidian", active);
+          pill.classList.toggle("dark:bg-apple-champagne", active);
+          pill.classList.toggle("text-[#FAF6F0]", active);
+          pill.classList.toggle("dark:text-apple-goldText", active);
+          pill.classList.toggle("font-semibold", active);
+          pill.classList.toggle("bg-wedding-cream", !active);
+          pill.classList.toggle("dark:bg-[#211E1B]", !active);
+          pill.classList.toggle("text-apple-lightSub", !active);
+          pill.classList.toggle("dark:text-apple-darkSub", !active);
+          pill.classList.toggle("font-medium", !active);
+        });
+        activeChapterContent.classList.remove("story-animate");
+        void activeChapterContent.offsetWidth;
+        activeChapterContent.classList.add("story-animate");
+        chapterIconBox.innerHTML = ch.icon;
+        chapterNumberLabel.textContent = ch.number;
+        chapterTitle.textContent = ch.title;
+        chapterNarrative.textContent = ch.narrative;
+        chapterPageIndicator.textContent = `0${currentChapterIdx + 1} / 0${C.loveStoryChapters.length}`;
+        prevChapterBtn.disabled = currentChapterIdx === 0;
+        nextChapterLabel.textContent = currentChapterIdx === C.loveStoryChapters.length - 1 ? "Kembali ke Awal" : "Selanjutnya";
+      }
+
+      storyProgressContainer.querySelectorAll("[data-story-step]").forEach((btn) => btn.addEventListener("click", () => renderChapter(parseInt(btn.getAttribute("data-story-step"), 10))));
+      chapterPillsContainer.querySelectorAll("[data-chapter-pill]").forEach((btn) => btn.addEventListener("click", () => renderChapter(parseInt(btn.getAttribute("data-chapter-pill"), 10))));
+      prevChapterBtn.addEventListener("click", () => currentChapterIdx > 0 && renderChapter(currentChapterIdx - 1));
+      nextChapterBtn.addEventListener("click", () => renderChapter(currentChapterIdx < C.loveStoryChapters.length - 1 ? currentChapterIdx + 1 : 0));
+
+      let storyStartX = 0;
+      const storySwipeArea = document.getElementById("storySwipeArea");
+      storySwipeArea.addEventListener("touchstart", (e) => { storyStartX = e.changedTouches[0].screenX; }, { passive: true });
+      storySwipeArea.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].screenX - storyStartX;
+        if (Math.abs(dx) > 45) {
+          if (dx < 0 && currentChapterIdx < C.loveStoryChapters.length - 1) renderChapter(currentChapterIdx + 1);
+          if (dx > 0 && currentChapterIdx > 0) renderChapter(currentChapterIdx - 1);
+        }
+      }, { passive: true });
+      renderChapter(0);
+
+      const allChaptersTimeline = document.getElementById("allChaptersTimeline");
+      const interactiveStoryCard = document.getElementById("interactiveStoryCard");
+      const storyModeLabel = document.getElementById("storyModeLabel");
+      let isTimelineMode = false;
+      allChaptersTimeline.innerHTML = C.loveStoryChapters
+        .map((ch) => `<article class="bento-card p-6 sm:p-8 space-y-3"><div class="flex items-center gap-3.5"><div class="w-11 h-11 rounded-2xl bg-wedding-champagne/15 dark:bg-apple-champagne/15 text-apple-blue dark:text-apple-champagneLight flex items-center justify-center shrink-0">${ch.icon}</div><div><span class="apple-eyebrow text-apple-blue dark:text-apple-champagneLight">${ch.number}</span><h4 class="text-lg sm:text-xl font-bold apple-heading mt-0.5">${ch.title}</h4></div></div><p class="text-sm sm:text-[15px] text-apple-lightSub dark:text-apple-darkSub leading-[1.75]">${ch.narrative}</p></article>`)
+        .join("");
+      document.getElementById("toggleStoryModeBtn").addEventListener("click", () => {
+        isTimelineMode = !isTimelineMode;
+        interactiveStoryCard.classList.toggle("hidden", isTimelineMode);
+        allChaptersTimeline.classList.toggle("hidden", !isTimelineMode);
+        storyModeLabel.textContent = isTimelineMode ? "Mode Kartu Interaktif" : "Mode Baca Semua Chapter";
+      });
+
+      /* -------------------------------------------------------------------
+         K. KALENDER .ICS
+      ------------------------------------------------------------------- */
+      document.getElementById("downloadIcsBtn").addEventListener("click", () => {
+        closeAllPopovers();
+        const ics = [
+          "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Raka & Nadya Wedding//Prewedding Edition//ID",
+          "BEGIN:VEVENT", "UID:raka-nadya-wedding-20261220@undangan.id", "DTSTAMP:20261211T060000Z",
+          "DTSTART:20261220T020000Z", "DTEND:20261220T143000Z",
+          `SUMMARY:Pernikahan ${C.coupleShort}`,
+          `DESCRIPTION:Akad (${C.sessions.akadTime}) & Resepsi (${C.sessions.resepsiTime}) - ${C.venue.name}.`,
+          `LOCATION:${C.venue.name}, ${C.venue.address}`, "END:VEVENT", "END:VCALENDAR"
+        ].join("\r\n");
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "Pernikahan-Raka-Nadya.ics";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("File kalender (.ics) diunduh");
+      });
+
+      /* -------------------------------------------------------------------
+         L. GALERI & LIGHTBOX
+      ------------------------------------------------------------------- */
+      const galleryGrid = document.getElementById("galleryGrid");
+      galleryGrid.innerHTML = C.gallery
+        .map((item, idx) => {
+          const feature = idx === 0 ? " gallery-feature" : "";
+          return `<button type="button" data-gallery-index="${idx}" aria-label="Perbesar foto: ${item.caption}" class="gallery-item${feature} group overflow-hidden relative bg-gradient-to-br from-[#EFEAE0] to-[#DFD5C5] dark:from-[#211E1B] dark:to-[#171513] border border-wedding-champagne/20 dark:border-white/[0.1] text-left"><img src="${item.src}" alt="${item.caption}" width="1920" height="1080" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.style.display='none'" /><div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent"></div><p class="pointer-events-none absolute bottom-3 left-3.5 right-3.5 text-white text-xs sm:text-sm font-medium leading-snug line-clamp-2 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">${item.caption}</p></button>`;
+        })
+        .join("");
+
+      const lightboxModal = document.getElementById("lightboxModal");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      const lightboxCounter = document.getElementById("lightboxCounter");
+      let currentLbIdx = 0;
+
+      function openLightbox(idx) {
+        currentLbIdx = (idx + C.gallery.length) % C.gallery.length;
+        const item = C.gallery[currentLbIdx];
+        lightboxImg.src = item.src; lightboxImg.alt = item.caption;
+        lightboxCaption.textContent = item.caption;
+        lightboxCounter.textContent = `${currentLbIdx + 1} / ${C.gallery.length}`;
+        lightboxModal.classList.remove("hidden"); lightboxModal.classList.add("flex");
+        lightboxModal.removeAttribute("inert"); lightboxModal.removeAttribute("aria-hidden");
+        document.body.classList.add("modal-locked");
+      }
+      function closeLightbox() {
+        lightboxModal.classList.add("hidden"); lightboxModal.classList.remove("flex");
+        lightboxModal.setAttribute("inert", ""); lightboxModal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-locked");
+      }
+
+      galleryGrid.querySelectorAll(".gallery-item").forEach((btn) => btn.addEventListener("click", () => openLightbox(parseInt(btn.getAttribute("data-gallery-index"), 10))));
+      document.getElementById("lightboxCloseBtn").addEventListener("click", closeLightbox);
+      document.getElementById("lightboxPrevBtn").addEventListener("click", () => openLightbox(currentLbIdx - 1));
+      document.getElementById("lightboxNextBtn").addEventListener("click", () => openLightbox(currentLbIdx + 1));
+      lightboxModal.addEventListener("click", (e) => { if (e.target === lightboxModal) closeLightbox(); });
+
+      let lbStartX = 0;
+      const lbSwipe = document.getElementById("lightboxSwipeArea");
+      lbSwipe.addEventListener("touchstart", (e) => { lbStartX = e.changedTouches[0].screenX; }, { passive: true });
+      lbSwipe.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].screenX - lbStartX;
+        if (Math.abs(dx) > 45) openLightbox(dx < 0 ? currentLbIdx + 1 : currentLbIdx - 1);
+      }, { passive: true });
+      document.addEventListener("keydown", (e) => {
+        if (lightboxModal.classList.contains("hidden")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") openLightbox(currentLbIdx - 1);
+        if (e.key === "ArrowRight") openLightbox(currentLbIdx + 1);
+      });
+
+      /* -------------------------------------------------------------------
+         M. RSVP & LIVE GUESTBOOK
+      ------------------------------------------------------------------- */
+      const statusSegments = document.querySelectorAll(".status-segment");
+      const rsvpStatusInput = document.getElementById("rsvpStatusInput");
+      const attendanceExtras = document.getElementById("attendanceExtras");
+      const guestCountDisplay = document.getElementById("guestCountDisplay");
+      const guestCountInput = document.getElementById("guestCountInput");
+      const rsvpNameError = document.getElementById("rsvpNameError");
+      const rsvpSuccessBanner = document.getElementById("rsvpSuccessBanner");
+      const rsvpSuccessText = document.getElementById("rsvpSuccessText");
+      const rsvpWhatsappBtn = document.getElementById("rsvpWhatsappBtn");
+      let activeWishFilter = "Semua";
+      let guestCount = 2;
+
+      statusSegments.forEach((seg) => {
+        seg.addEventListener("click", () => {
+          const val = seg.getAttribute("data-status");
+          rsvpStatusInput.value = val;
+          statusSegments.forEach((b) => {
+            const active = b === seg;
+            b.classList.toggle("bg-white", active); b.classList.toggle("dark:bg-[#312C27]", active);
+            b.classList.toggle("text-apple-lightText", active); b.classList.toggle("dark:text-white", active);
+            b.classList.toggle("shadow-sm", active); b.classList.toggle("font-semibold", active);
+            b.classList.toggle("text-apple-lightSub", !active); b.classList.toggle("dark:text-apple-darkSub", !active);
+            b.classList.toggle("font-medium", !active);
+          });
+          attendanceExtras.classList.toggle("is-collapsed", val === "Berhalangan");
+        });
+      });
+
+      document.getElementById("guestMinusBtn").addEventListener("click", () => { if (guestCount > 1) { guestCount--; guestCountDisplay.textContent = guestCount; guestCountInput.value = guestCount; } });
+      document.getElementById("guestPlusBtn").addEventListener("click", () => { if (guestCount < 5) { guestCount++; guestCountDisplay.textContent = guestCount; guestCountInput.value = guestCount; } });
+
+      function loadWishes() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              const sampleNames = new Set(["Dimas Pratama & Clarissa", "Dr. Aris Setiawan", "Alya Maharani"]);
+              const realWishes = parsed.filter((wish) => !sampleNames.has(wish?.name));
+              if (realWishes.length !== parsed.length) localStorage.setItem(STORAGE_KEY, JSON.stringify(realWishes));
+              return realWishes;
+            }
+          }
+        } catch (_) {}
+        return [];
+      }
+      function saveWishes(list) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (_) {} }
+      function escapeHtml(str) { const d = document.createElement("div"); d.textContent = String(str || ""); return d.innerHTML; }
+      function getInitials(name) {
+        return String(name || "?").replace(/^(Dr\.|Ir\.|H\.|Hj\.)\s*/i, "").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase();
+      }
+
+      function renderWishes() {
+        const all = loadWishes();
+        let totalAttending = 0, maybeCount = 0;
+        all.forEach((w) => {
+          if (w.status === "Hadir") totalAttending += Number(w.guests) || 1;
+          else if (w.status === "Masih Ragu") maybeCount++;
+        });
+        document.getElementById("statTotalGuests").textContent = totalAttending;
+        document.getElementById("statMaybeCount").textContent = maybeCount;
+        document.getElementById("statWishesCount").textContent = all.length;
+
+        const filtered = activeWishFilter === "Semua" ? all : all.filter((w) => w.status === activeWishFilter);
+        const listEl = document.getElementById("wishesList");
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<p class="text-xs text-center text-apple-lightMuted dark:text-apple-darkSub py-8">Belum ada ucapan pada kategori "${escapeHtml(activeWishFilter)}".</p>`;
+          return;
+        }
+        listEl.innerHTML = filtered
+          .map((item) => {
+            let badge = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+            if (item.status === "Masih Ragu") badge = "bg-amber-500/15 text-amber-700 dark:text-amber-300";
+            if (item.status === "Berhalangan") badge = "bg-zinc-500/15 text-zinc-700 dark:text-zinc-300";
+            const meta = item.status !== "Berhalangan" ? `${escapeHtml(item.session)} · ${item.guests} org` : "";
+            return `<div class="p-4 rounded-2xl bg-wedding-cream dark:bg-[#211E1B] border border-wedding-champagne/14 dark:border-white/[0.08] flex gap-3"><div class="w-9 h-9 rounded-full bg-wedding-champagne/20 dark:bg-apple-champagne/20 text-apple-blue dark:text-apple-champagneLight text-xs font-bold flex items-center justify-center shrink-0">${escapeHtml(getInitials(item.name))}</div><div class="min-w-0 flex-1 space-y-1"><div class="flex flex-wrap items-center justify-between gap-1.5"><span class="text-sm font-bold tracking-tight break-words">${escapeHtml(item.name)}</span><span class="text-[10px] text-apple-lightMuted dark:text-apple-darkSub">${escapeHtml(item.time)}</span></div><div class="flex flex-wrap items-center gap-1.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${badge}">${escapeHtml(item.status)}</span>${meta ? `<span class="text-[11px] text-apple-lightMuted dark:text-apple-darkSub">${meta}</span>` : ""}</div>${item.message ? `<p class="text-xs sm:text-sm text-apple-lightSub dark:text-apple-darkSub leading-relaxed pt-0.5">${escapeHtml(item.message)}</p>` : ""}</div></div>`;
+          })
+          .join("");
+      }
+
+      document.querySelectorAll(".wish-filter-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeWishFilter = chip.getAttribute("data-filter");
+          document.querySelectorAll(".wish-filter-chip").forEach((c) => {
+            const active = c === chip;
+            c.classList.toggle("bg-wedding-obsidian", active); c.classList.toggle("dark:bg-apple-champagne", active);
+            c.classList.toggle("text-[#FAF6F0]", active); c.classList.toggle("dark:text-apple-goldText", active);
+            c.classList.toggle("font-semibold", active);
+            c.classList.toggle("bg-wedding-cream", !active); c.classList.toggle("dark:bg-[#211E1B]", !active);
+            c.classList.toggle("text-apple-lightSub", !active); c.classList.toggle("dark:text-apple-darkSub", !active);
+            c.classList.toggle("font-medium", !active);
+          });
+          renderWishes();
+        });
+      });
+
+      renderWishes();
+      rsvpNameInput.addEventListener("input", () => rsvpNameError.classList.add("hidden"));
+
+      document.getElementById("rsvpForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nameVal = rsvpNameInput.value.trim();
+        if (!nameVal) { rsvpNameError.classList.remove("hidden"); rsvpNameInput.focus(); return; }
+        const statusVal = rsvpStatusInput.value;
+        const guestsVal = statusVal === "Berhalangan" ? 0 : parseInt(guestCountInput.value, 10);
+        const sessionVal = document.getElementById("rsvpSession").value;
+        const messageVal = document.getElementById("rsvpMessage").value.trim();
+        const submitBtn = document.getElementById("rsvpSubmitBtn");
+
+        const entry = { name: nameVal, status: statusVal, guests: guestsVal, session: sessionVal, message: messageVal, time: "Baru saja", submittedAt: new Date().toISOString() };
+        submitBtn.disabled = true; submitBtn.textContent = "Mengirim...";
+        try {
+          if (C.rsvpEndpoint) {
+            await fetch(C.rsvpEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(entry) });
+          }
+        } catch (_) {}
+
+        const list = loadWishes(); list.unshift(entry); saveWishes(list); renderWishes();
+        rsvpSuccessText.textContent = `Terima kasih, ${nameVal}. Konfirmasi "${statusVal}"${statusVal !== "Berhalangan" ? ` (${guestsVal} orang · ${sessionVal})` : ""} telah tercatat.`;
+        if (C.whatsappNumber) {
+          const waText = `Halo, saya ${nameVal}. Konfirmasi RSVP ${C.coupleShort}: ${statusVal}` +
+            (statusVal !== "Berhalangan" ? ` (${guestsVal} orang, ${sessionVal})` : "") +
+            (messageVal ? `. Ucapan: ${messageVal}` : "");
+          rsvpWhatsappBtn.href = `https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+          rsvpWhatsappBtn.classList.remove("hidden");
+        } else {
+          rsvpWhatsappBtn.classList.add("hidden");
+        }
+        rsvpSuccessBanner.classList.remove("hidden");
+        document.getElementById("rsvpMessage").value = "";
+        submitBtn.disabled = false; submitBtn.textContent = "Kirim Konfirmasi & Ucapan";
+        showToast("Konfirmasi RSVP berhasil dikirim!");
+      });
+    });
+  </script>
+</body>
+</html>
