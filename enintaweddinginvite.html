@@ -1919,10 +1919,9 @@
       }
 
       const guestFromUrl = new URLSearchParams(window.location.search).get("to");
-      if (guestFromUrl && guestFromUrl.trim()) {
-        guestNameInput.value = guestFromUrl.trim();
-        updateGuestName(guestFromUrl.trim());
-      }
+      const guestNameFromUrl = guestFromUrl?.trim() || C.defaultGuest;
+      guestNameInput.value = guestNameFromUrl === C.defaultGuest ? "" : guestNameFromUrl;
+      updateGuestName(guestNameFromUrl);
 
       function toggleGuestEditor() {
         const willShow = guestEditWrap.classList.contains("hidden");

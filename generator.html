@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5f0">
+  <title>Generator Link Undangan — Dedy & Enninta</title>
+  <style>
+    :root{color-scheme:light;--ink:#29241f;--muted:#71675d;--paper:#f8f5f0;--card:#fffdfa;--gold:#a8844c;--line:#e8dfd1;--shadow:0 18px 50px #30251412;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+    *{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 90% 0,#eadfc966,transparent 38rem),var(--paper)}
+    .wrap{width:min(100% - 2rem,880px);margin-inline:auto;padding:clamp(1.4rem,5vw,3.5rem) 0 4rem}
+    header{margin-bottom:1.5rem}a{color:inherit} .back{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;font-size:.92rem}.back:hover{color:var(--gold)}
+    .eyebrow{text-transform:uppercase;letter-spacing:.18em;color:var(--gold);font-size:.72rem;font-weight:700;margin:.85rem 0 .55rem}h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.035em;font-size:clamp(2rem,6vw,3.5rem);line-height:1.08;margin:.3rem 0 .7rem}header p{margin:0;color:var(--muted);line-height:1.65;max-width:60ch}
+    .panel,.guest-card{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;box-shadow:var(--shadow)}.panel{padding:clamp(1rem,4vw,1.65rem)}
+    form{display:grid;gap:1.1rem}.field{display:grid;gap:.48rem}label{font-weight:650;font-size:.92rem}.hint{font-size:.82rem;color:var(--muted);line-height:1.5}
+    input,textarea{width:100%;border:1px solid #d9cfbf;border-radius:.8rem;background:#fff;color:var(--ink);font:inherit;font-size:max(1rem,1em);padding:.85rem .95rem;min-height:50px;outline:none}textarea{resize:vertical;min-height:115px;line-height:1.5}input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #a8844c88;outline-offset:2px}
+    .grid{display:grid;gap:1.1rem}@media(min-width:680px){.grid.two{grid-template-columns:1fr 1fr}}
+    button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:48px;padding:.75rem 1.15rem;font-weight:700;transition:transform .16s ease,background .16s ease}button:active{transform:scale(.98)}.primary{background:#29241f;color:white}.primary:hover{background:#41372e}.secondary{background:#f0e9dd;color:#42382b;border:1px solid #e2d5c1}.secondary:hover{background:#e9ddca}.whatsapp{background:#e5eee6;color:#1c5a31;border:1px solid #c9dfcd;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem .9rem;border-radius:999px;font-weight:700;font-size:.88rem}
+    .actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}.actions button{flex:1 1 145px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin:1.7rem 0 .85rem}.section-head h2{font-size:1.12rem;margin:0}.count{color:var(--muted);font-size:.85rem;white-space:nowrap}
+    #results{display:grid;gap:.85rem}.guest-card{padding:1rem;display:grid;gap:.75rem}.guest-top{display:flex;justify-content:space-between;gap:.75rem;align-items:center}.guest-name{font-weight:700;overflow-wrap:anywhere}.guest-link{display:block;color:var(--muted);font-size:.82rem;overflow-wrap:anywhere;line-height:1.5}.guest-card .actions{display:grid;grid-template-columns:1fr}@media(min-width:620px){.guest-card .actions{grid-template-columns:1fr 1fr 1fr}}
+    .status{min-height:1.5em;margin:.8rem 0 0;color:#4d674f;font-size:.9rem}footer{margin-top:1.8rem;color:var(--muted);font-size:.8rem;text-align:center}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <a class="back" href="/" aria-label="Kembali ke undangan">← Kembali ke undangan</a>
+      <p class="eyebrow">Dedy &amp; Enninta · Undangan digital</p>
+      <h1>Link Master Undangan</h1>
+      <p>Buat tautan personal untuk setiap tamu dan siapkan pesan WhatsApp tanpa mengubah nama tamu satu per satu.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="formTitle">
+      <form id="generatorForm">
+        <h2 id="formTitle" style="margin:0;font-size:1.12rem">Data undangan</h2>
+        <div class="field">
+          <label for="baseUrl">Base URL undangan</label>
+          <input id="baseUrl" name="baseUrl" type="url" inputmode="url" autocomplete="url" required>
+          <span class="hint">Contoh: https://undangan-anda.vercel.app</span>
+        </div>
+        <div class="field">
+          <label for="guestNames">Daftar nama tamu</label>
+          <textarea id="guestNames" name="guestNames" rows="6" placeholder="Budi Santoso&#10;Siti &amp; Keluarga&#10;Andi Pratama" aria-describedby="namesHint" required></textarea>
+          <span class="hint" id="namesHint">Satu nama per baris. Baris kosong akan dilewati.</span>
+        </div>
+        <div class="field">
+          <label for="messageTemplate">Template pesan WhatsApp</label>
+          <textarea id="messageTemplate" name="messageTemplate" rows="6" aria-describedby="templateHint" required></textarea>
+          <span class="hint" id="templateHint">Placeholder yang tersedia: [NAMA] dan [LINK].</span>
+        </div>
+        <button class="primary" type="submit">Buat Link Tamu</button>
+      </form>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="resultsTitle">
+      <div class="section-head"><h2 id="resultsTitle">Hasil tautan</h2><span class="count" id="resultCount">Belum dibuat</span></div>
+      <div id="results"><p class="hint">Masukkan nama tamu, lalu pilih “Buat Link Tamu”.</p></div>
+    </section>
+    <footer>Nama tamu hanya dipakai untuk menyusun tautan dan pesan di browser ini.</footer>
+  </main>
+  <script>
+    (() => {
+      const baseUrlInput = document.getElementById('baseUrl');
+      const namesInput = document.getElementById('guestNames');
+      const templateInput = document.getElementById('messageTemplate');
+      const form = document.getElementById('generatorForm');
+      const results = document.getElementById('results');
+      const resultCount = document.getElementById('resultCount');
+      const status = document.getElementById('status');
+
+      baseUrlInput.value = `${window.location.origin}${new URL('.', document.baseURI).pathname}`;
+      templateInput.value = 'Assalamu’alaikum [NAMA],\n\nDengan penuh kebahagiaan, kami mengundang Anda untuk hadir di acara pernikahan kami.\n\nBuka undangan: [LINK]\n\nMerupakan kebahagiaan bagi kami apabila Anda berkenan hadir.\n\nSalam hangat,\nDedy & Enninta';
+
+      function makeInvitationUrl(base, guestName) {
+        const parsed = new URL(base.trim());
+        if (!['http:', 'https:'].includes(parsed.protocol)) throw new TypeError('Base URL harus menggunakan http atau https.');
+        parsed.search = `?to=${encodeURIComponent(guestName)}`;
+        parsed.hash = '';
+        return parsed.href;
+      }
+
+      function messageFor(template, name, link) {
+        return template.replaceAll('[NAMA]', name).replaceAll('[LINK]', link);
+      }
+
+      function whatsappUrl(message) {
+        return `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard?.writeText) {
+          try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+        }
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0';
+        document.body.append(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } finally { field.remove(); }
+        return copied;
+      }
+
+      function makeButton(label, className, handler) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = className;
+        button.textContent = label;
+        button.addEventListener('click', handler);
+        return button;
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        status.textContent = '';
+        const names = namesInput.value.split(/\r?\n/).map((name) => name.trim()).filter(Boolean);
+        if (!names.length) {
+          namesInput.setCustomValidity('Masukkan minimal satu nama tamu.');
+          namesInput.reportValidity();
+          namesInput.setCustomValidity('');
+          return;
+        }
+        try {
+          const template = templateInput.value;
+          const cards = names.map((name) => {
+            const link = makeInvitationUrl(baseUrlInput.value, name);
+            const message = messageFor(template, name, link);
+            const card = document.createElement('article');
+            card.className = 'guest-card';
+            const top = document.createElement('div');
+            top.className = 'guest-top';
+            const title = document.createElement('span');
+            title.className = 'guest-name';
+            title.textContent = name;
+            top.append(title);
+            const linkText = document.createElement('span');
+            linkText.className = 'guest-link';
+            linkText.textContent = link;
+            const actions = document.createElement('div');
+            actions.className = 'actions';
+            actions.append(
+              makeButton('Salin Link', 'secondary', async () => { status.textContent = await copyText(link) ? `Link ${name} berhasil disalin.` : 'Gagal menyalin. Coba HTTPS atau salin link secara manual.'; }),
+              makeButton('Salin Pesan + Link', 'secondary', async () => { status.textContent = await copyText(message) ? `Pesan untuk ${name} berhasil disalin.` : 'Gagal menyalin pesan. Coba HTTPS.'; })
+            );
+            const whatsapp = document.createElement('a');
+            whatsapp.className = 'whatsapp';
+            whatsapp.textContent = 'Kirim ke WhatsApp';
+            whatsapp.href = whatsappUrl(message);
+            whatsapp.target = '_blank';
+            whatsapp.rel = 'noopener noreferrer';
+            actions.append(whatsapp);
+            card.append(top, linkText, actions);
+            return card;
+          });
+          results.replaceChildren(...cards);
+          resultCount.textContent = `${cards.length} tamu`;
+          status.textContent = `${cards.length} link berhasil dibuat.`;
+        } catch (error) {
+          status.textContent = error instanceof TypeError ? 'Base URL tidak valid. Masukkan alamat lengkap dengan https:// atau http://.' : 'Link belum dapat dibuat. Periksa input lalu coba lagi.';
+          baseUrlInput.setAttribute('aria-invalid', 'true');
+          baseUrlInput.focus();
+        }
+      });
+      baseUrlInput.addEventListener('input', () => baseUrlInput.removeAttribute('aria-invalid'));
+    })();
+  </script>
+</body>
+</html>
