@@ -1679,7 +1679,7 @@
     <span id="iosToastMessage" class="truncate">Berhasil disalin</span>
   </div>
 
-  <audio id="backgroundMusic" src="backsoundkulcapipiano/fget.io_1798536752894.mp3" loop preload="none"></audio>
+  <audio id="backgroundMusic" src="backsoundkulcapipiano/fget.io_1798536752894.mp3" loop preload="auto"></audio>
 
   <!-- =====================================================================
        CENTRALIZED CONFIG & DUAL-BUFFER PREWEDDING REEL ENGINE
@@ -2550,6 +2550,8 @@
          F. BACKGROUND AUDIO DARI FILE PENGGUNA
       ------------------------------------------------------------------- */
       let isMusicPlaying = false;
+      let musicManuallyPaused = false;
+      let musicStoppedByVisibility = false;
       const backgroundAudio = document.getElementById("backgroundMusic");
       const BACKGROUND_VOLUME = 0.16;
 
@@ -2572,16 +2574,19 @@
         });
       }
 
-      function startAmbientMusic() {
+      function startAmbientMusic(silent = false) {
         if (!backgroundAudio) return;
+        if (musicManuallyPaused) return;
         backgroundAudio.volume = BACKGROUND_VOLUME;
-        backgroundAudio.play().then(() => {
+        const attempt = backgroundAudio.play();
+        if (!attempt || typeof attempt.then !== "function") return;
+        attempt.then(() => {
           isMusicPlaying = true;
           syncMusicUI();
         }).catch(() => {
           isMusicPlaying = false;
           syncMusicUI();
-          showToast("Ketuk tombol musik untuk mulai memutar");
+          if (!silent) showToast("Ketuk tombol musik untuk mulai memutar");
         });
       }
 
@@ -2591,16 +2596,43 @@
         syncMusicUI();
       }
 
+      // Musik langsung diputar saat halaman pertama dibuka. Bila browser memblokir
+      // autoplay bersuara, musik otomatis mulai pada sentuhan/klik/tombol pertama
+      // di mana pun (termasuk tombol "Buka Undangan").
+      (function autoStartMusicOnEntry() {
+        if (!backgroundAudio) return;
+        const startIfAllowed = () => {
+          if (musicManuallyPaused || isMusicPlaying) return;
+          startAmbientMusic(true);
+        };
+        const events = ["pointerdown", "touchstart", "keydown", "click"];
+        const unlock = () => {
+          startIfAllowed();
+          events.forEach((ev) => document.removeEventListener(ev, unlock, true));
+        };
+        events.forEach((ev) => document.addEventListener(ev, unlock, { capture: true, passive: true }));
+        startIfAllowed();
+      })();
+
       document.querySelectorAll('[data-action="toggle-music"]').forEach((btn) => {
         btn.setAttribute("aria-pressed", "false");
         btn.addEventListener("click", () => {
-          if (isMusicPlaying) { stopAmbientMusic(); showToast("Musik latar dijeda"); }
-          else { startAmbientMusic(); showToast("Memutar musik latar"); }
+          if (isMusicPlaying) { musicManuallyPaused = true; stopAmbientMusic(); showToast("Musik latar dijeda"); }
+          else { musicManuallyPaused = false; startAmbientMusic(); showToast("Memutar musik latar"); }
         });
       });
 
       document.addEventListener("visibilitychange", () => {
-        if (document.hidden && backgroundAudio && !backgroundAudio.paused) stopAmbientMusic();
+        if (!backgroundAudio) return;
+        if (document.hidden) {
+          if (!backgroundAudio.paused) {
+            musicStoppedByVisibility = true;
+            stopAmbientMusic();
+          }
+        } else if (musicStoppedByVisibility) {
+          musicStoppedByVisibility = false;
+          if (!musicManuallyPaused) startAmbientMusic(true);
+        }
       });
 
       /* -------------------------------------------------------------------
