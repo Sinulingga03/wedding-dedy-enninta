@@ -1913,7 +1913,9 @@
         { src: "galerifoto/frame_001-2.jpg", caption: "Senyum Bersama, Cerita Baru" }
       ],
       defaultWishes: [],
-      rsvpEndpoint: "",
+      // Isi dengan URL Web App Apps Script (Deploy > New deployment > Web app, akses: Anyone).
+      // Kosongkan untuk mode localStorage saja.
+      rsvpEndpoint: "https://script.google.com/macros/s/AKfycbyd8niqT0yJEtKzB1Ul5daArcFAntDozadYjhuObI9cq9wjTDJy_1cF1feyrOggELkzlQ/exec",
       whatsappNumber: ""
     };
 
@@ -3236,7 +3238,7 @@
       document.getElementById("guestMinusBtn").addEventListener("click", () => { if (guestCount > 1) { guestCount--; guestCountDisplay.textContent = guestCount; guestCountInput.value = guestCount; } });
       document.getElementById("guestPlusBtn").addEventListener("click", () => { if (guestCount < 5) { guestCount++; guestCountDisplay.textContent = guestCount; guestCountInput.value = guestCount; } });
 
-      function loadWishes() {
+      function localWishes() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
@@ -3251,14 +3253,50 @@
         } catch (_) {}
         return [];
       }
+      function mergeWishes(...lists) {
+        const seen = new Set();
+        const out = [];
+        for (const list of lists) {
+          for (const w of list || []) {
+            const key = `${w.name}|${w.status}|${w.submittedAt || w.time}`;
+            if (seen.has(key)) continue;
+            seen.add(key); out.push(w);
+          }
+        }
+        return out.sort((a, b) => String(b.submittedAt || "").localeCompare(String(a.submittedAt || "")));
+      }
+      async function loadWishes() {
+        const local = localWishes();
+        if (!C.rsvpEndpoint) return local;
+        try {
+          const sep = C.rsvpEndpoint.includes("?") ? "&" : "?";
+          const res = await fetch(`${C.rsvpEndpoint}${sep}action=list`);
+          const json = await res.json();
+          if (!json || !json.ok || !Array.isArray(json.data)) return local;
+          const remote = json.data.map((row) => ({
+            name: row.Nama || row.name || "",
+            status: row.Status || row.status || "",
+            guests: Number(row["Jumlah Tamu"] ?? row.guests) || 0,
+            session: row.Sesi || row.session || "",
+            message: row.Ucapan || row.message || "",
+            time: row.Timestamp ? new Date(row.Timestamp).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "",
+            submittedAt: String(row.SubmittedAt || row.submittedAt || row.Timestamp || "")
+          })).filter((w) => w.name && w.status);
+          const merged = mergeWishes(remote, local);
+          saveWishes(merged);
+          return merged;
+        } catch (_) {
+          return local;
+        }
+      }
       function saveWishes(list) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (_) {} }
       function escapeHtml(str) { const d = document.createElement("div"); d.textContent = String(str || ""); return d.innerHTML; }
       function getInitials(name) {
         return String(name || "?").replace(/^(Dr\.|Ir\.|H\.|Hj\.)\s*/i, "").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase();
       }
 
-      function renderWishes() {
-        const all = loadWishes();
+      async function renderWishes() {
+        const all = await loadWishes();
         let totalAttending = 0, maybeCount = 0;
         all.forEach((w) => {
           if (w.status === "Hadir") totalAttending += Number(w.guests) || 1;
@@ -3316,13 +3354,23 @@
 
         const entry = { name: nameVal, status: statusVal, guests: guestsVal, session: sessionVal, message: messageVal, time: "Baru saja", submittedAt: new Date().toISOString() };
         submitBtn.disabled = true; submitBtn.textContent = "Mengirim...";
-        try {
-          if (C.rsvpEndpoint) {
-            await fetch(C.rsvpEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(entry) });
+        if (C.rsvpEndpoint) {
+          try {
+            const res = await fetch(C.rsvpEndpoint, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(entry)
+            });
+            const json = await res.json();
+            if (!res.ok || !json || json.ok !== true) throw new Error((json && json.error) || "Gagal menyimpan RSVP");
+          } catch (err) {
+            submitBtn.disabled = false; submitBtn.textContent = "Kirim Konfirmasi & Ucapan";
+            showToast(`Gagal mengirim RSVP: ${err.message || "coba lagi"}`);
+            return;
           }
-        } catch (_) {}
+        }
 
-        const list = loadWishes(); list.unshift(entry); saveWishes(list); renderWishes();
+        const list = mergeWishes([entry], await loadWishes()); saveWishes(list); renderWishes();
         rsvpSuccessText.textContent = `Terima kasih, ${nameVal}. Konfirmasi "${statusVal}"${statusVal !== "Berhalangan" ? ` (${guestsVal} orang · ${sessionVal})` : ""} telah tercatat.`;
         if (C.whatsappNumber) {
           const waText = `Halo, saya ${nameVal}. Konfirmasi RSVP ${C.coupleShort}: ${statusVal}` +
