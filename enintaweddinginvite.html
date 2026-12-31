@@ -2417,6 +2417,7 @@
           const nextVid = s[nextBuffer];
 
           if (sc.mp4Url) {
+            delete nextVid.dataset.retried;
             nextVid.src = sc.mp4Url;
             nextVid.playbackRate = playbackRate;
             nextVid.loop = false;
@@ -2427,8 +2428,10 @@
             if (transitionStyle === "slide") nextVid.classList.add("trans-slide-enter");
             if (transitionStyle === "curtain") nextVid.classList.add("trans-curtain-hidden");
 
+            let activated = false;
             const startPlay = () => {
-              if (!isVideoPlaying) return;
+              if (activated || !isVideoPlaying) return;
+              activated = true;
               nextVid.playbackRate = playbackRate;
               nextVid.play().catch(() => {});
               requestAnimationFrame(() => {
@@ -2442,6 +2445,21 @@
               });
             };
             nextVid.addEventListener("canplay", startPlay, { once: true });
+            nextVid.addEventListener("loadeddata", startPlay, { once: true });
+            nextVid.addEventListener("playing", startPlay, { once: true });
+            // iOS Safari dengan preload="metadata" tidak selalu memicu canplay
+            // sampai play() dipanggil; panggil segera agar video mulai buffer.
+            nextVid.play().catch(() => {});
+            // Bila event media tertunda (tab hidden / jaringan dingin), jangan
+            // biarkan video tetap transparan sampai halaman di-reload.
+            setTimeout(startPlay, 1200);
+            nextVid.addEventListener("error", () => {
+              if (!isVideoPlaying || nextVid.dataset.retried === "1") return;
+              nextVid.dataset.retried = "1";
+              nextVid.load();
+              nextVid.play().catch(() => {});
+              startPlay();
+            }, { once: true });
           } else {
             nextVid.classList.remove("is-active");
             prevVid.classList.remove("is-active");
@@ -2613,10 +2631,30 @@
           if (isHeroInView) ensureCinemaLoop();
         }, { threshold: 0.02 }).observe(document.getElementById("beranda"));
       }
+      function resumeActiveReel() {
+        if (!isVideoPlaying) return;
+        Object.values(slots).forEach((s) => {
+          const vid = s[activeBuffer];
+          const other = s[activeBuffer === "a" ? "b" : "a"];
+          if (!vid.src) return;
+          if (vid.readyState < 2) {
+            try { vid.load(); } catch (_) {}
+          }
+          vid.classList.remove("trans-slide-enter", "trans-curtain-hidden");
+          vid.classList.add("is-active");
+          other.classList.remove("is-active");
+          vid.playbackRate = playbackRate;
+          vid.play().catch(() => {});
+        });
+      }
       document.addEventListener("visibilitychange", () => {
         isTabVisible = !document.hidden;
-        if (isTabVisible) ensureCinemaLoop();
+        if (isTabVisible) {
+          ensureCinemaLoop();
+          resumeActiveReel();
+        }
       });
+      window.addEventListener("pageshow", resumeActiveReel);
 
       applyVisualModifiersToAllVideos();
       updateReelLabels();
