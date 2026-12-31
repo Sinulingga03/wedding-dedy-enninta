@@ -5,8 +5,27 @@
  * Paste URL ke enintaweddinginvite.html: INVITATION_CONFIG.rsvpEndpoint
  */
 
+/** Jalankan manual dari editor untuk mengosongkan data RSVP (header dipertahankan). */
+function resetRsvpSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('RSVP');
+  if (!sheet) return;
+  if (sheet.getLastRow() > 1) sheet.deleteRows(2, sheet.getLastRow() - 1);
+}
+
+/** Jalankan fungsi ini sekali dari editor (Run) untuk memicu izin akses spreadsheet. */
+function authorize() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  Logger.log('Spreadsheet: ' + ss.getName());
+}
+
 function doPost(e) {
   try {
+    if (!e || !e.postData || !e.postData.contents) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: false, error: 'Body kosong' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
     const payload = JSON.parse(e.postData.contents);
     const { name, status, guests, session, message, submittedAt } = payload;
 
@@ -44,7 +63,7 @@ function doPost(e) {
 }
 
 function doGet(e) {
-  const action = e.parameter.action;
+  const action = (e && e.parameter && e.parameter.action) || '';
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = ss.getSheetByName('RSVP');
 
